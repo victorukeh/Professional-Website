@@ -1977,3 +1977,82 @@ table.matrix .is-pick {
     transform: none;
   }
 }
+
+/* ---- walkthrough video frame --------------------------------------------- */
+/* .vframe is a 16:9 box. Drop a Loom (or any) iframe straight in as the only
+   child: it is absolutely filled, so it needs no width/height attributes. */
+.vframe {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin: 1.6rem 0 1.1rem;
+  background: var(--plate);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+
+.vframe > iframe,
+.vframe > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.vframe__empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+  padding: 1.25rem;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 11px,
+    var(--line) 11px 12px
+  );
+}
+
+.vframe__tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--signal);
+  background: var(--signal-wash);
+  border: 1px solid var(--signal-edge);
+  border-radius: var(--r-sm);
+  padding: 0.3rem 0.6rem;
+}
+
+.vframe__empty p {
+  margin: 0;
+  color: var(--slate);
+  font-size: 0.92rem;
+}
+
+/* .status as a link: the founding-offer hook in the hero. Inherits the pill
+   layout above; only adds the affordance. */
+.status--link {
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.status--link:hover,
+.status--link:focus-visible {
+  color: var(--paper);
+  border-bottom-color: var(--line-strong);
+}
+
+/* Two columns rather than four: the founding-offer steps carry more text than
+   the homepage set, and four tracks squeeze them to a ribbon. */
+@media (min-width: 760px) {
+  .steps--tight {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

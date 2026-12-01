@@ -5,22 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="The six things AI code generators get wrong most often, with the actual before and after: unprotected routes, N+1 queries, secrets in the bundle, missing migrations, non-idempotent webhooks, unindexed tables."
+      content="The six things that break when a product starts growing, with the actual before and after: unprotected routes, N+1 queries, secrets in the bundle, missing migrations, non-idempotent webhooks, unindexed tables."
     />
-    <title>What breaks in AI-generated code · Victor Ukeh</title>
+    <title>What breaks when you grow · Victor Ukeh</title>
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://victorukeh.com/services.html" />
-    <meta property="og:title" content="What breaks in AI-generated code" />
+    <meta property="og:title" content="What breaks when you grow" />
     <meta
       property="og:description"
-      content="Six failure patterns I find in nearly every Cursor, Lovable or Replit codebase, with the real fix for each."
+      content="Six failure patterns that only show up once real users arrive, with the real fix for each. Common in generated code, not exclusive to it."
     />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="What breaks in AI-generated code" />
+    <meta name="twitter:title" content="What breaks when you grow" />
     <meta
       name="twitter:description"
-      content="Six failure patterns I find in nearly every AI-generated codebase, with the real fix for each."
+      content="Six failure patterns that only show up once real users arrive, with the real fix for each."
     />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0e13'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='17' font-weight='700' fill='%23f0a020' font-family='monospace'%3EU%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,14 +40,14 @@
     <header class="site-head">
       <div class="head-in">
         <a href="index.html" class="brand">
-          Victor Ukeh <span class="brand__role">AI-code rescue</span>
+          Victor Ukeh <span class="brand__role">forward deployed engineer</span>
         </a>
         <nav class="nav" id="primary-nav" data-open="false" aria-label="Primary">
           <a href="index.html">Home</a>
           <a href="services.html" aria-current="page">What breaks</a>
           <a href="rates.html">Pricing</a>
           <a href="work.html">Track record</a>
-          <a href="contact.html" class="nav__cta">Start triage</a>
+          <a href="contact.html" class="nav__cta">Book a call</a>
         </nav>
         <div class="head-tools">
           <button type="button" class="icon-btn theme-btn" aria-label="Toggle colour theme" title="Toggle theme">
@@ -82,11 +82,13 @@
             <span class="plate__rail-note">Patterns, not client cases. I have not published client work yet.</span>
           </div>
           <div class="plate__body">
-            <h1 class="h1 rv">Six things I find in almost every AI-built codebase.</h1>
+            <h1 class="h1 rv">Six things that break when a product starts growing.</h1>
             <p class="lede rv">
               These are not exotic. They are the predictable gaps between code that
-              runs and code that holds, and a generator has no way of knowing which
-              one you needed. Pick one to see the actual before and after.
+              runs and code that holds, and nothing surfaces them until real users
+              do. Common in generated code, which has no way of knowing which one
+              you needed, but not exclusive to it. Pick one to see the actual before
+              and after.
             </p>
             <p class="note rv">
               Shown as patterns because that is what they are. When I publish client
@@ -397,7 +399,7 @@ const events = await db.event.findMany({
             <ol class="ladder rv" role="list">
               <li class="rung rung--lead">
                 <div class="rung__name">
-                  <h3 class="h4">Triage call</h3>
+                  <h3 class="h4">The call</h3>
                   <span class="rung__when">Start here</span>
                 </div>
                 <p class="rung__desc">
@@ -545,7 +547,7 @@ const events = await db.event.findMany({
                 which of them you actually have, and which can wait.
               </p>
               <div class="btn-row">
-                <a class="btn btn--signal magnetic" data-booking href="contact.html">Book a triage call</a>
+                <a class="btn btn--signal magnetic" data-booking href="contact.html">Book a call</a>
                 <a class="btn btn--ghost magnetic" href="rates.html">See pricing first</a>
               </div>
               <p data-booking-fallback hidden>Opens an email; I reply with times.</p>
@@ -557,7 +559,7 @@ const events = await db.event.findMany({
 
     <footer class="site-foot">
       <div class="foot-in">
-        <p>&copy; <span data-year>2026</span> Victor Ukeh &middot; senior backend engineer</p>
+        <p>&copy; <span data-year>2026</span> Victor Ukeh &middot; forward deployed fullstack engineer</p>
         <ul class="foot-links" role="list">
           <li><a href="index.html">Home</a></li>
           <li><a href="work.html">Track record</a></li>

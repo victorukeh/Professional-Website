@@ -15,7 +15,7 @@
      that is the admin editor and visitors hit a login wall.
      Leave it as "" and every booking button falls back to email.
      --------------------------------------------------------------------------- */
-  var BOOKING_URL = "";
+  var BOOKING_URL = "https://calendly.com/victorukeh1/30min";
   var EMAIL = "victorukeh1@gmail.com";
 
   var THEME_KEY = "ukeh-portfolio-theme";

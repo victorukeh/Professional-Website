@@ -5,304 +5,433 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Victor Ukeh: senior backend engineer. Production APIs, event-driven workflows, and job systems that stay reliable under load—SaaS, B2B, marketplaces, platforms, and more."
+      content="Your app was built with Cursor, Lovable or Replit and now it breaks, crawls, or nobody understands it. I am the senior engineer who goes in, fixes it, and keeps it running."
     />
-    <title>Victor Ukeh · Backend engineer</title>
+    <title>Victor Ukeh · The engineer behind your AI-built app</title>
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://victorukeh.com/" />
-    <meta property="og:title" content="Victor Ukeh · Senior Backend Engineer" />
+    <meta property="og:title" content="You built it with AI. I keep it running." />
     <meta
       property="og:description"
-      content="Production backends for product teams: event-driven workflows, resilient jobs, and APIs that stay fast under load."
+      content="When Cursor or Lovable code breaks, slows down, or stops making sense, I fix it. Senior backend engineer, available for rescue work and ongoing upkeep."
     />
-    <meta property="og:locale" content="en_NG" />
+    <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Victor Ukeh · Senior Backend Engineer" />
+    <meta name="twitter:title" content="You built it with AI. I keep it running." />
     <meta
       name="twitter:description"
-      content="Senior backend and distributed systems. Production discipline across SaaS, marketplaces, platforms, internal tools, and high-traffic products."
+      content="The engineer who takes over AI-generated codebases: fixes what broke, finds what is about to, and keeps it online."
     />
-    <meta property="og:image" content="https://victorukeh.com/images/og-card.svg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:image" content="https://victorukeh.com/images/og-card.svg" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1c1e'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='15' font-weight='600' fill='%232997ff' font-family='system-ui,sans-serif'%3EU%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0e13'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='17' font-weight='700' fill='%23f0a020' font-family='monospace'%3EU%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne:wght@800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=JetBrains+Mono:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap"
       rel="stylesheet"
     />
     <script src="theme-boot.js"></script>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="console.css" />
   </head>
-  <body data-page="home">
-    <canvas id="aurora-canvas" class="aurora-canvas" aria-hidden="true"></canvas>
-    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
-    <header class="site-header" id="site-header">
-      <div class="container header-inner">
-        <a href="index.html" class="logo-mark">Victor Ukeh</a>
-        <button
-          type="button"
-          class="nav-toggle"
-          id="nav-toggle"
-          aria-expanded="false"
-          aria-controls="primary-nav"
-          aria-label="Open menu"
-        >
-          <span class="nav-toggle-bars" aria-hidden="true"></span>
-        </button>
-        <nav class="nav" id="primary-nav" aria-label="Primary">
-          <a href="index.html" aria-current="page" data-i18n="nav.home">Home</a>
-          <!-- <a href="intro.html" data-i18n="nav.video">Intro</a> -->
-          <a href="work.html" data-i18n="nav.work">Work</a>
-          <a href="services.html" data-i18n="nav.services">Services</a>
-          <a href="rates.html" data-i18n="nav.pricing">Pricing</a>
-          <a href="contact.html" class="nav-cta" data-i18n="nav.contact">Contact</a>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-head">
+      <div class="head-in">
+        <a href="index.html" class="brand">
+          Victor Ukeh <span class="brand__role">AI-code rescue</span>
+        </a>
+        <nav class="nav" id="primary-nav" data-open="false" aria-label="Primary">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="services.html">What breaks</a>
+          <a href="rates.html">Pricing</a>
+          <a href="work.html">Track record</a>
+          <a href="contact.html" class="nav__cta">Start triage</a>
         </nav>
-        <div class="header-tools">
-          <label class="lang-label">
-            <span class="visually-hidden" data-i18n="nav.langAria">Language</span>
-            <select id="lang-select" class="lang-select" aria-label="Language"></select>
-          </label>
-          <button type="button" class="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
-            <span class="theme-icon" aria-hidden="true"></span>
+        <div class="head-tools">
+          <button type="button" class="icon-btn theme-btn" aria-label="Toggle colour theme" title="Toggle theme">
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19" />
+            </svg>
+            <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="icon-btn nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="Open menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
           </button>
         </div>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero hero--home" data-mood="threshold">
-        <div class="hero-aurora" aria-hidden="true"></div>
-        <div class="hero-noise" aria-hidden="true"></div>
-        <div class="container hero-inner">
-          <div class="hero-cluster">
-            <div class="hero-layout">
-              <div class="hero-copy">
-                <h1 class="hero-value reveal reveal-delay-1" data-i18n="home.heroHeadline">
-                  The engineer you bring in when the system has to work.
-                </h1>
-                <p class="hero-byline reveal reveal-delay-1">
-                  <span class="hero-byline-name" data-i18n="home.heroName">Victor Ukeh</span>
-                  <span class="hero-byline-sep" aria-hidden="true">·</span>
-                  <span data-i18n="hero.kicker">Senior backend and distributed systems engineer</span>
-                </p>
-                <p class="hero-lead reveal reveal-delay-2" data-i18n="home.heroLead">
-                  The backend work that keeps products running: resilient queues, idempotent flows, and APIs that don't need babysitting at 2am.
-                </p>
-                <div class="hero-actions reveal reveal-delay-2">
-                  <a
-                    class="btn btn-primary"
-                    href="https://calendly.com/app/scheduling/meeting_types/user/me?pane=event_type_editor&amp;paneState=ZGVmYXVsdE9wZW5LZXk9bG9jYXRpb24mdHlwZT1TdGFuZGFyZEV2ZW50VHlwZSZ1bmlxdWVJZD15MDZDX2FoeHNVenhtX3A0eFRQc00mb3duZXJUeXBlPVVzZXImb3duZXJJZD1tZSZraW5kPXNvbG8%3D"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-i18n="hero.ctaBook"
-                    >Book a 30 minute scoping call</a
-                  >
-                  <a class="btn btn-ghost mailto-guided" href="mailto:victorukeh1@gmail.com" data-i18n="hero.ctaEmail">Email a brief</a>
-                </div>
-                <p class="hero-availability-foot reveal reveal-delay-2" data-i18n="home.heroAvailability">
-                  1–2 engagements per quarter. EU and US morning overlap.
-                </p>
-                <ul class="hero-meta hero-meta--compact reveal reveal-delay-2" role="list">
-                  <li>
-                    <a href="work.html" data-i18n="home.heroMetaWork">Work &amp; case studies</a>
-                  </li>
-                  <li>
-                    <a href="https://linkedin.com/in/victor-ukeh" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                  </li>
-                  <li>
-                    <a href="https://github.com/victorukeh" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  </li>
-                </ul>
-              </div>
-              <div class="hero-visual-col">
-                <div class="hero-art" aria-hidden="true">
-                  <canvas id="hero-scene" class="hero-scene"></canvas>
-                  <img
-                    class="hero-art-static"
-                    src="images/hero-visual.svg"
-                    alt=""
-                    width="400"
-                    height="480"
-                    decoding="async"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
+      <!-- ---- hero: the thesis is a console you can operate ---------------- -->
+      <section class="hero">
+        <div class="hero-in">
+          <div class="hero__copy">
+            <span class="status">Taking 2 rescue clients this month</span>
+            <h1 class="h1 hero__h1">
+              You built it with AI. <span class="accent">I keep it running.</span>
+            </h1>
+            <p class="hero__lede">
+              When Cursor or Lovable code breaks, slows to a crawl, or stops making
+              sense to anyone including you, I go in and fix it. You carry on
+              shipping with AI. I stop it falling over.
+            </p>
+            <p class="hero__sub">
+              Senior backend engineer. I have built payment systems that cannot
+              double-charge, job pipelines that cannot lose your data, and APIs that
+              survive being on call for them. Those are the exact three things
+              generated code gets wrong.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn--signal" data-booking href="contact.html">
+                Book a 20-minute triage call
+              </a>
+              <a class="btn btn--ghost" href="rates.html">What it costs</a>
+            </div>
+            <p data-booking-fallback hidden>Opens an email; I reply with times.</p>
+            <ul class="hero__tools" role="list">
+              <li>Lovable</li>
+              <li>Cursor</li>
+              <li>Replit</li>
+              <li>v0</li>
+              <li>Bolt</li>
+              <li>Claude Code</li>
+            </ul>
+          </div>
+
+          <div class="console" id="triage">
+            <div class="console__bar">
+              <span class="console__title">Triage console</span>
+              <span class="status">live</span>
+            </div>
+            <div class="console__body">
+              <p class="console__q">What is actually happening? Pick everything that applies.</p>
+              <div class="chips"></div>
+              <div class="readout" aria-live="polite"></div>
             </div>
           </div>
         </div>
-        <div class="hero-grid-bg" aria-hidden="true"></div>
       </section>
 
-      <section class="chapter chapter--craft" aria-labelledby="craft-heading" data-mood="craft">
-        <div class="chapter__inner">
-          <figure class="chapter__photo reveal reveal-blur">
-            <img
-              src="https://images.unsplash.com/photo-1516110833967-0b5716ca1387?auto=format&fit=crop&w=1400&q=70"
-              alt=""
-              loading="lazy"
-              decoding="async"
-              width="1400"
-              height="600"
-            />
-          </figure>
-          <span class="chapter__eyebrow reveal">The material</span>
-          <h2 id="craft-heading" class="chapter__title reveal reveal-delay-1">
-            What I actually work with, day to day.
-          </h2>
-          <p class="chapter__lead reveal reveal-delay-2">
-            Not a stack sheet. The tools and terrain I'm fluent in — the ones that pay for themselves in the second sprint, not the tenth.
-          </p>
-          <ul class="chapter-tags reveal reveal-blur reveal-delay-2" role="list">
-            <li>REST &amp; gRPC APIs</li>
-            <li>Event-driven systems</li>
-            <li>PostgreSQL, MongoDB, Redis</li>
-            <li>Kafka &amp; message queues</li>
-            <li>Docker &amp; Kubernetes</li>
-            <li>Observability &amp; reliability</li>
-          </ul>
+      <!-- ---- the problem ------------------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">The problem</span>
+            <span class="plate__rail-note">Why the demo working told you nothing about production.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">The demo worked. Production is a different machine.</h2>
+            <div class="prose rv">
+              <p>
+                AI tools are genuinely good at the first eighty percent. You describe
+                a product, you get a working product, and for a while it feels like
+                you have been handed an engineering team.
+              </p>
+              <p>
+                Then real people arrive. Two of them check out at the same second.
+                One of them has thirty thousand rows instead of five. A webhook
+                retries and the same customer gets charged twice. You ask the model
+                to fix it and it rewrites a file that was working, because it has no
+                memory of why that file was the way it was.
+              </p>
+              <p>
+                None of that is a prompting problem. It is the part of software that
+                only shows up under load, over time, and with money attached. That
+                part has not been automated yet, and it is the part I have spent my
+                career on.
+              </p>
+            </div>
+            <p class="note rv">
+              The honest version: AI will keep getting better at this. It is already
+              better than it was a year ago. It is not yet better than a person who
+              has been paged at 3am for a double-charged customer.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section class="chapter chapter--value" aria-labelledby="value-heading" data-mood="value">
-        <div class="chapter__inner">
-          <span class="chapter__eyebrow reveal">What that becomes</span>
-          <h2 id="value-heading" class="chapter__title reveal reveal-delay-1">
-            The engineering, translated into things you'd actually put on a roadmap.
-          </h2>
-          <p class="chapter__lead reveal reveal-delay-2">
-            Backend work only matters if it moves the business. Three of the ways it usually does.
-          </p>
-          <ol class="value-stops" role="list">
-            <li class="value-stop reveal reveal-blur">
-              <div>
-                <h3 class="value-stop__title">Ship what you promised</h3>
-                <p class="value-stop__desc">Backends that go live on the date you told the customer, not on the day the ticket queue clears.</p>
+      <!-- ---- the math ---------------------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">The math</span>
+            <span class="plate__rail-note">Your own numbers, not mine.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">You already pay for the code. This is what it costs to keep it.</h2>
+            <p class="lede rv">
+              Tick what is on your card every month. The comparison is only
+              interesting with your real stack in it.
+            </p>
+
+            <div class="meter rv" id="meter">
+              <ul class="meter__tools" role="list"></ul>
+
+              <div class="meter__out">
+                <div>
+                  <p class="label">Your monthly AI stack</p>
+                  <p class="meter__total">
+                    <span class="meter__num">$0</span>
+                    <span class="meter__unit">/ month</span>
+                  </p>
+                </div>
+
+                <div class="bars">
+                  <div>
+                    <p class="bar__head">
+                      <span>Tools that write the code</span>
+                      <b data-bar-tools>$0</b>
+                    </p>
+                    <div class="bar__track">
+                      <div class="bar__fill bar__fill--tools" style="width: 0%"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <p class="bar__head">
+                      <span>Engineer who keeps it running</span>
+                      <b>$499</b>
+                    </p>
+                    <div class="bar__track">
+                      <div class="bar__fill bar__fill--plan" style="width: 100%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="meter__verdict" aria-live="polite"></p>
               </div>
-            </li>
-            <li class="value-stop reveal reveal-blur reveal-delay-1">
-              <div>
-                <h3 class="value-stop__title">Sleep through the night</h3>
-                <p class="value-stop__desc">Systems designed for the failure modes, not just the happy path — because the pager is a business problem, not a lifestyle.</p>
+            </div>
+
+            <p class="note rv">
+              Tool prices are the published list prices at the time of writing and
+              change often. Check your own invoices for the real figure.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- the work ---------------------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">The work</span>
+            <span class="plate__rail-note">Four stages, in order. You can stop after any of them.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">How this actually goes.</h2>
+            <ol class="steps rv" role="list">
+              <li>
+                <h3 class="h4">Triage call</h3>
+                <p>
+                  Twenty minutes, free. You show me what is wrong. I tell you
+                  whether it is a one-hour fix or a real problem, and say so
+                  plainly if you do not need me.
+                </p>
+              </li>
+              <li>
+                <h3 class="h4">Code Health Check</h3>
+                <p>
+                  $249, back within 48 hours. A written, prioritised list of what is
+                  broken, what is about to break, and what it costs you. Yours to
+                  keep even if you hand it to someone else.
+                </p>
+              </li>
+              <li>
+                <h3 class="h4">The fix</h3>
+                <p>
+                  A fixed-scope sprint on the things that matter, from the top of
+                  that list. You approve the scope and the price before anything
+                  starts.
+                </p>
+              </li>
+              <li>
+                <h3 class="h4">Keep it running</h3>
+                <p>
+                  A monthly plan with a real response time. You keep building with
+                  AI; when something breaks, you message one person who already
+                  knows the codebase.
+                </p>
+              </li>
+            </ol>
+            <div class="btn-row rv">
+              <a class="btn btn--ghost" href="services.html">See the six things that break most</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- the record -------------------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">The record</span>
+            <span class="plate__rail-note">Production systems, not slide decks.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">Why reliability is the thing I bring.</h2>
+            <p class="lede rv">
+              Your app is small. The failures it has are the same failures a payments
+              platform has, which is where I learned to find them.
+            </p>
+            <dl class="metrics rv">
+              <div class="metric">
+                <dt class="metric__v">~10M / mo</dt>
+                <dd class="metric__b">
+                  <span class="metric__l">Payment events, processed once each</span>
+                  <span class="metric__d">
+                    Idempotent handling on money movement. The same discipline stops
+                    your Stripe webhook charging a customer twice.
+                  </span>
+                </dd>
               </div>
-            </li>
-            <li class="value-stop reveal reveal-blur reveal-delay-2">
-              <div>
-                <h3 class="value-stop__title">Scale without the rewrite</h3>
-                <p class="value-stop__desc">APIs and data flows shaped so next year's growth doesn't cost you next year's roadmap.</p>
+              <div class="metric">
+                <dt class="metric__v">~1M / day</dt>
+                <dd class="metric__b">
+                  <span class="metric__l">Background jobs, fault tolerant</span>
+                  <span class="metric__d">
+                    Race conditions removed at the job layer. This is why your
+                    emails send once and your data does not vanish on deploy.
+                  </span>
+                </dd>
               </div>
-            </li>
-          </ol>
-          <p class="chapter__footer reveal">
-            Track record built at
-            <span class="chapter__footer-mark" data-i18n="home.employer1">Moniepoint</span>
-            <span aria-hidden="true">·</span>
-            <span class="chapter__footer-mark" data-i18n="home.employer2">GetStac</span>
-          </p>
+              <div class="metric">
+                <dt class="metric__v">&lt;250ms</dt>
+                <dd class="metric__b">
+                  <span class="metric__l">API latency held under growth</span>
+                  <span class="metric__d">
+                    Query and index work, which is almost always what is behind a
+                    page that used to be fast.
+                  </span>
+                </dd>
+              </div>
+            </dl>
+            <div class="btn-row rv">
+              <a class="btn btn--ghost" href="work.html">The full track record</a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="chapter chapter--grounded" aria-labelledby="grounded-heading" data-mood="grounded">
-        <div class="chapter__inner">
-          <figure class="chapter__photo reveal reveal-blur">
-            <img
-              src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=70"
-              alt=""
-              loading="lazy"
-              decoding="async"
-              width="1400"
-              height="1750"
-            />
-          </figure>
-          <h2 id="grounded-heading" class="visually-hidden">The still point</h2>
-          <p class="grounded-verse reveal reveal-blur">
-            &ldquo;I can do all things through Christ who strengthens me.&rdquo;
-          </p>
-          <span class="grounded-cite reveal reveal-delay-1">Philippians 4:13</span>
-          <p class="grounded-secondary reveal reveal-delay-2">
-            The work has meaning because there are plans I did not draw.
-            <span class="grounded-secondary-cite">Jeremiah 29:11</span>
-          </p>
+      <!-- ---- questions --------------------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Questions</span>
+            <span class="plate__rail-note">The ones founders actually ask on the call.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">Before you book.</h2>
+            <div class="faq rv">
+              <details>
+                <summary>Will you judge me for the code?</summary>
+                <p class="faq__a">
+                  No. You used the best tool available to get a product in front of
+                  people, and it worked. That was the right call. Generated code has
+                  predictable weak points and I am here for those, not to tell you
+                  how you should have done it.
+                </p>
+              </details>
+              <details>
+                <summary>Do I have to stop using Cursor or Lovable?</summary>
+                <p class="faq__a">
+                  Not at all, and I would rather you did not. You moving fast is the
+                  point. My job is the part underneath: the auth, the money, the
+                  data, the things that quietly cost you customers. Keep shipping
+                  features; I keep the floor from giving way.
+                </p>
+              </details>
+              <details>
+                <summary>Will you tell me to rewrite everything?</summary>
+                <p class="faq__a">
+                  Almost never. A rewrite is the most expensive advice in software
+                  and it is usually a confession that someone does not want to read
+                  your code. If a rewrite genuinely is cheaper than the repair, I
+                  will show you the arithmetic rather than assert it.
+                </p>
+              </details>
+              <details>
+                <summary>What if the Health Check says I am fine?</summary>
+                <p class="faq__a">
+                  Then you have a written second opinion for $249 and you should go
+                  back to building. I would rather tell you that than invent work.
+                  If I find nothing material, I will say so in the first paragraph.
+                </p>
+              </details>
+              <details>
+                <summary>Where are you, and when can you talk?</summary>
+                <p class="faq__a">
+                  I work with US and UK clients and keep my mornings clear for
+                  overlap with both. For anything urgent, the monthly plans carry a
+                  stated response time rather than a promise to try.
+                </p>
+              </details>
+              <details>
+                <summary>Do you build new things, or only fix?</summary>
+                <p class="faq__a">
+                  Both, but in that order. Most people arrive with something broken,
+                  and once it is stable the next question is usually how to finish
+                  the half of the product the AI could not. That work exists and we
+                  can talk about it. It is not what I would start with.
+                </p>
+              </details>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="chapter chapter--human" aria-labelledby="human-heading" data-mood="human">
-        <div class="chapter__inner">
-          <figure class="chapter__photo reveal reveal-blur">
-            <img
-              src="https://images.unsplash.com/photo-1529543544282-ea669407fca3?auto=format&fit=crop&w=1400&q=70"
-              alt=""
-              loading="lazy"
-              decoding="async"
-              width="1400"
-              height="933"
-            />
-          </figure>
-          <span class="chapter__eyebrow reveal">Off the clock</span>
-          <h2 id="human-heading" class="human-line reveal reveal-delay-1">
-            Between systems, there are <span class="human-accent">people</span>.
-          </h2>
-          <p class="human-sub reveal reveal-delay-2">
-            I like the long table, the late conversation, the part where the good stuff comes out after the second coffee. Bring your team, or bring yourself.
-          </p>
-        </div>
-      </section>
-
-      <section class="chapter chapter--invite" aria-labelledby="invite-heading" data-mood="invite">
-        <div class="chapter__inner">
-          <span class="chapter__eyebrow reveal">Where to next</span>
-          <h2 id="invite-heading" class="chapter__title reveal reveal-delay-1">
-            Ready when you are.
-          </h2>
-          <ol class="chapter-nav" role="list">
-            <li class="chapter-nav__item reveal reveal-blur">
-              <a class="chapter-nav__link" href="work.html">
-                <span class="chapter-nav__num">01</span>
-                <span class="chapter-nav__title" data-i18n="home.hubWorkTitle">Work</span>
-                <span class="chapter-nav__desc" data-i18n="home.hubWorkDesc">Case studies, metrics, and experience.</span>
-                <span class="chapter-nav__arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li class="chapter-nav__item reveal reveal-blur reveal-delay-1">
-              <a class="chapter-nav__link" href="services.html">
-                <span class="chapter-nav__num">02</span>
-                <span class="chapter-nav__title" data-i18n="home.hubServicesTitle">Services</span>
-                <span class="chapter-nav__desc" data-i18n="home.hubServicesDesc">Offerings, rates, and stack.</span>
-                <span class="chapter-nav__arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li class="chapter-nav__item reveal reveal-blur reveal-delay-2">
-              <a class="chapter-nav__link chapter-nav__link--primary" href="contact.html">
-                <span class="chapter-nav__num">03</span>
-                <span class="chapter-nav__title" data-i18n="home.hubContactTitle">Contact</span>
-                <span class="chapter-nav__desc" data-i18n="home.hubContactDesc">Book a call or send a note.</span>
-                <span class="chapter-nav__arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-          </ol>
+      <!-- ---- cta --------------------------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Next</span>
+          </div>
+          <div class="plate__body">
+            <div class="cta-plate rv">
+              <h2 class="h2">Tell me what broke.</h2>
+              <p class="lede">
+                Twenty minutes, no charge, no deck. Bring the error, the repo, or
+                just the symptom. You will leave knowing whether this is small or
+                serious, which is worth knowing either way.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn--signal" data-booking href="contact.html">
+                  Book a triage call
+                </a>
+                <a class="btn btn--ghost" data-email-brief="Code Health Check" href="contact.html">
+                  Email me a brief instead
+                </a>
+              </div>
+              <p data-booking-fallback hidden>Opens an email; I reply with times.</p>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p>© <span id="year"></span> Victor Ukeh</p>
-        <p class="footer-legal">
-          <a href="email-templates.html">Email templates</a>
-          <span aria-hidden="true">·</span>
-          <a href="privacy.html">Privacy Policy</a>
-        </p>
+    <footer class="site-foot">
+      <div class="foot-in">
+        <p>&copy; <span data-year>2026</span> Victor Ukeh &middot; senior backend engineer</p>
+        <ul class="foot-links" role="list">
+          <li><a href="work.html">Track record</a></li>
+          <li><a href="rates.html">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://github.com/victorukeh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/victor-ukeh" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
       </div>
     </footer>
 
-    <script src="vendor/hero-scene.js" defer></script>
-    <script src="vendor/aurora.js" defer></script>
-    <script src="vendor/ambient.js" defer></script>
-    <script src="i18n.js" defer></script>
-    <script src="i18n.fr-es-de.js" defer></script>
-    <script src="script.js" defer></script>
+    <script src="console.js" defer></script>
   </body>
 </html>

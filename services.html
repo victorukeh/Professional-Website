@@ -5,205 +5,567 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Services, rates, stack, and how Victor Ukeh works with teams as a senior backend engineer."
+      content="The six things AI code generators get wrong most often, with the actual before and after: unprotected routes, N+1 queries, secrets in the bundle, missing migrations, non-idempotent webhooks, unindexed tables."
     />
-    <title>Services · Victor Ukeh</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1c1e'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='15' font-weight='600' fill='%232997ff' font-family='system-ui,sans-serif'%3EU%3C/text%3E%3C/svg%3E" />
+    <title>What breaks in AI-generated code · Victor Ukeh</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://victorukeh.com/services.html" />
+    <meta property="og:title" content="What breaks in AI-generated code" />
+    <meta
+      property="og:description"
+      content="Six failure patterns I find in nearly every Cursor, Lovable or Replit codebase, with the real fix for each."
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="What breaks in AI-generated code" />
+    <meta
+      name="twitter:description"
+      content="Six failure patterns I find in nearly every AI-generated codebase, with the real fix for each."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0e13'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='17' font-weight='700' fill='%23f0a020' font-family='monospace'%3EU%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne:wght@800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=JetBrains+Mono:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap"
       rel="stylesheet"
     />
     <script src="theme-boot.js"></script>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="console.css" />
   </head>
-  <body data-page="services">
-    <canvas id="aurora-canvas" class="aurora-canvas" aria-hidden="true"></canvas>
-    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
-    <header class="site-header" id="site-header">
-      <div class="container header-inner">
-        <a href="index.html" class="logo-mark">Victor Ukeh</a>
-        <button
-          type="button"
-          class="nav-toggle"
-          id="nav-toggle"
-          aria-expanded="false"
-          aria-controls="primary-nav"
-          aria-label="Open menu"
-        >
-          <span class="nav-toggle-bars" aria-hidden="true"></span>
-        </button>
-        <nav class="nav" id="primary-nav" aria-label="Primary">
-          <a href="index.html" data-i18n="nav.home">Home</a>
-          <!-- <a href="intro.html" data-i18n="nav.video">Intro</a> -->
-          <a href="work.html" data-i18n="nav.work">Work</a>
-          <a href="services.html" aria-current="page" data-i18n="nav.services">Services</a>
-          <a href="rates.html" data-i18n="nav.pricing">Pricing</a>
-          <a href="contact.html" class="nav-cta" data-i18n="nav.contact">Contact</a>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-head">
+      <div class="head-in">
+        <a href="index.html" class="brand">
+          Victor Ukeh <span class="brand__role">AI-code rescue</span>
+        </a>
+        <nav class="nav" id="primary-nav" data-open="false" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="services.html" aria-current="page">What breaks</a>
+          <a href="rates.html">Pricing</a>
+          <a href="work.html">Track record</a>
+          <a href="contact.html" class="nav__cta">Start triage</a>
         </nav>
-        <div class="header-tools">
-          <label class="lang-label">
-            <span class="visually-hidden" data-i18n="nav.langAria">Language</span>
-            <select id="lang-select" class="lang-select" aria-label="Language"></select>
-          </label>
-          <button type="button" class="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
-            <span class="theme-icon" aria-hidden="true"></span>
+        <div class="head-tools">
+          <button type="button" class="icon-btn theme-btn" aria-label="Toggle colour theme" title="Toggle theme">
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19" />
+            </svg>
+            <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="icon-btn nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="Open menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
           </button>
         </div>
       </div>
     </header>
 
     <main id="main">
-      <section class="chapter chapter--opener" data-mood="threshold">
-        <div class="chapter__inner">
-          <figure class="chapter__photo chapter__photo--full reveal reveal-blur">
-            <img
-              src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1600&q=70"
-              alt=""
-              loading="eager"
-              decoding="async"
-              width="1600"
-              height="686"
-            />
-          </figure>
-          <span class="chapter__eyebrow reveal">Services</span>
-          <h1 class="chapter__title reveal reveal-delay-1" data-i18n="services.title">What I do for clients</h1>
-          <p class="chapter__lead reveal reveal-delay-2" data-i18n="services.intro">
-            Backend work that respects your users, your ledger, and your on call rotation.
-          </p>
+      <section class="plate plate--open">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">What breaks</span>
+            <span class="plate__rail-note">Patterns, not client cases. I have not published client work yet.</span>
+          </div>
+          <div class="plate__body">
+            <h1 class="h1 rv">Six things I find in almost every AI-built codebase.</h1>
+            <p class="lede rv">
+              These are not exotic. They are the predictable gaps between code that
+              runs and code that holds, and a generator has no way of knowing which
+              one you needed. Pick one to see the actual before and after.
+            </p>
+            <p class="note rv">
+              Shown as patterns because that is what they are. When I publish client
+              teardowns they will appear on the track record page with permission,
+              not here dressed up as case studies.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section id="services" class="chapter chapter--offerings" data-mood="craft">
-        <div class="chapter__inner">
-          <ol id="services-root" class="service-stanzas" role="list"></ol>
+      <!-- ---- failure-mode explorer --------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">The six</span>
+            <span class="plate__rail-note">Arrow keys move between them.</span>
+          </div>
+          <div class="plate__body">
+            <div class="modes">
+              <div class="modes__tabs" role="tablist" aria-label="Failure modes">
+                <button class="mode-tab" role="tab" id="t-auth" aria-controls="p-auth" aria-selected="true" type="button">
+                  <span class="mode-tab__n">01</span> Open API route
+                </button>
+                <button class="mode-tab" role="tab" id="t-n1" aria-controls="p-n1" aria-selected="false" type="button">
+                  <span class="mode-tab__n">02</span> Query in a loop
+                </button>
+                <button class="mode-tab" role="tab" id="t-keys" aria-controls="p-keys" aria-selected="false" type="button">
+                  <span class="mode-tab__n">03</span> Keys in the bundle
+                </button>
+                <button class="mode-tab" role="tab" id="t-mig" aria-controls="p-mig" aria-selected="false" type="button">
+                  <span class="mode-tab__n">04</span> No migrations
+                </button>
+                <button class="mode-tab" role="tab" id="t-idem" aria-controls="p-idem" aria-selected="false" type="button">
+                  <span class="mode-tab__n">05</span> Webhook runs twice
+                </button>
+                <button class="mode-tab" role="tab" id="t-index" aria-controls="p-index" aria-selected="false" type="button">
+                  <span class="mode-tab__n">06</span> Unindexed table
+                </button>
+              </div>
+
+              <!-- 01 -->
+              <div class="mode-panel" role="tabpanel" id="p-auth" aria-labelledby="t-auth" tabindex="0">
+                <div class="mode-panel__head">
+                  <h2 class="h3">Anyone can read anyone's data</h2>
+                  <span class="sev sev--crit">urgent</span>
+                </div>
+                <p class="mode-panel__sym">
+                  <b>What you notice:</b> nothing, usually. The app works perfectly
+                  because every user only ever requests their own id. Until one
+                  person changes the number in the URL.
+                </p>
+                <div class="code-pair">
+                  <div class="code-pair__item">
+                    <p class="label">Generated</p>
+                    <pre class="code"><code>// app/api/user/route.ts
+export async function GET(req: Request) {
+  const id = new URL(req.url)
+    .searchParams.get('id')
+
+  <span class="bad">// trusts the caller's id</span>
+  return Response.json(
+    await db.user.findUnique({ where: { id } })
+  )
+}</code></pre>
+                  </div>
+                  <div class="code-pair__item">
+                    <p class="label">Fixed</p>
+                    <pre class="code"><code>export async function GET(req: Request) {
+  const session = await auth()
+  <span class="good">if (!session) {
+    return new Response('Unauthorized',
+      { status: 401 })
+  }</span>
+
+  return Response.json(
+    await db.user.findUnique({
+      <span class="good">where: { id: session.userId }</span>,
+    })
+  )
+}</code></pre>
+                  </div>
+                </div>
+                <dl class="mode-panel__foot">
+                  <div class="kv"><dt>Costs you</dt><dd>Every user record you hold, and in the UK or EU a reportable breach.</dd></div>
+                  <div class="kv"><dt>Fix time</dt><dd>Hours for one route, 1 to 2 days to audit all of them.</dd></div>
+                </dl>
+              </div>
+
+              <!-- 02 -->
+              <div class="mode-panel" role="tabpanel" id="p-n1" aria-labelledby="t-n1" tabindex="0" hidden>
+                <div class="mode-panel__head">
+                  <h2 class="h3">The page that got slower every week</h2>
+                  <span class="sev sev--warn">degraded</span>
+                </div>
+                <p class="mode-panel__sym">
+                  <b>What you notice:</b> your dashboard took 300ms in testing and
+                  takes eight seconds now. Nothing changed in the code. What changed
+                  is that you have customers.
+                </p>
+                <div class="code-pair">
+                  <div class="code-pair__item">
+                    <p class="label">Generated</p>
+                    <pre class="code"><code>const orders = await db.order.findMany()
+<span class="cm">// 1 query</span>
+
+for (const o of orders) {
+  <span class="bad">// + 1 more query, every single row</span>
+  o.customer = await db.customer.findUnique({
+    where: { id: o.customerId },
+  })
+}
+<span class="cm">// 400 orders = 401 round trips</span></code></pre>
+                  </div>
+                  <div class="code-pair__item">
+                    <p class="label">Fixed</p>
+                    <pre class="code"><code>const orders = await db.order.findMany({
+  <span class="good">include: { customer: true },</span>
+})
+<span class="cm">// 1 query, joined in the database</span></code></pre>
+                  </div>
+                </div>
+                <dl class="mode-panel__foot">
+                  <div class="kv"><dt>Costs you</dt><dd>Users who leave before the page paints, and a database bill that grows faster than revenue.</dd></div>
+                  <div class="kv"><dt>Fix time</dt><dd>An afternoon, once you know which queries to look at.</dd></div>
+                </dl>
+              </div>
+
+              <!-- 03 -->
+              <div class="mode-panel" role="tabpanel" id="p-keys" aria-labelledby="t-keys" tabindex="0" hidden>
+                <div class="mode-panel__head">
+                  <h2 class="h3">Your secret key is in the page source</h2>
+                  <span class="sev sev--crit">urgent</span>
+                </div>
+                <p class="mode-panel__sym">
+                  <b>What you notice:</b> again, nothing. It works. Meanwhile anyone
+                  who opens devtools can read your Stripe or database key and use it
+                  from their own machine.
+                </p>
+                <div class="code-pair">
+                  <div class="code-pair__item">
+                    <p class="label">Generated</p>
+                    <pre class="code"><code>'use client'
+<span class="cm">// this file is sent to the browser</span>
+
+<span class="bad">const stripe = new Stripe(
+  process.env.NEXT_PUBLIC_STRIPE_SECRET!
+)</span>
+<span class="cm">// NEXT_PUBLIC_ means "ship this publicly"</span></code></pre>
+                  </div>
+                  <div class="code-pair__item">
+                    <p class="label">Fixed</p>
+                    <pre class="code"><code><span class="cm">// client: asks your own server</span>
+await fetch('/api/checkout', { method: 'POST' })
+
+<span class="cm">// app/api/checkout/route.ts (server only)</span>
+<span class="good">const stripe = new Stripe(
+  process.env.STRIPE_SECRET_KEY!
+)</span>
+<span class="cm">// rotate the exposed key first, then move it</span></code></pre>
+                  </div>
+                </div>
+                <dl class="mode-panel__foot">
+                  <div class="kv"><dt>Costs you</dt><dd>Potentially your whole Stripe balance. Rotate the key before you do anything else.</dd></div>
+                  <div class="kv"><dt>Fix time</dt><dd>Rotate in minutes. Moving the calls server-side is 1 to 3 days depending on how many there are.</dd></div>
+                </dl>
+              </div>
+
+              <!-- 04 -->
+              <div class="mode-panel" role="tabpanel" id="p-mig" aria-labelledby="t-mig" tabindex="0" hidden>
+                <div class="mode-panel__head">
+                  <h2 class="h3">The deploy that ate your data</h2>
+                  <span class="sev sev--crit">urgent</span>
+                </div>
+                <p class="mode-panel__sym">
+                  <b>What you notice:</b> you added a field, deployed, and a table is
+                  now empty. There is no history of what the schema used to be, so
+                  there is nothing to roll back to.
+                </p>
+                <div class="code-pair">
+                  <div class="code-pair__item">
+                    <p class="label">Generated</p>
+                    <pre class="code"><code># schema edited, then:
+<span class="bad">npx prisma db push</span>
+
+<span class="cm"># force-matches the database to the file.
+# drops and recreates columns. no history.
+# no way back.</span></code></pre>
+                  </div>
+                  <div class="code-pair__item">
+                    <p class="label">Fixed</p>
+                    <pre class="code"><code><span class="cm"># locally: writes a reviewable SQL file</span>
+<span class="good">npx prisma migrate dev \
+  --name add_order_status</span>
+
+<span class="cm"># in CI: applies only what is new</span>
+<span class="good">npx prisma migrate deploy</span>
+
+<span class="cm"># plus backups you have actually restored once</span></code></pre>
+                  </div>
+                </div>
+                <dl class="mode-panel__foot">
+                  <div class="kv"><dt>Costs you</dt><dd>Customer data, with no undo. This is the failure founders describe as the worst day they have had.</dd></div>
+                  <div class="kv"><dt>Fix time</dt><dd>1 to 2 days to establish migrations and verified backups.</dd></div>
+                </dl>
+              </div>
+
+              <!-- 05 -->
+              <div class="mode-panel" role="tabpanel" id="p-idem" aria-labelledby="t-idem" tabindex="0" hidden>
+                <div class="mode-panel__head">
+                  <h2 class="h3">The customer charged twice</h2>
+                  <span class="sev sev--crit">urgent</span>
+                </div>
+                <p class="mode-panel__sym">
+                  <b>What you notice:</b> a support email saying they were billed
+                  twice, or a user on two subscriptions. Stripe retries a webhook if
+                  your endpoint is slow, and the second attempt does the work again.
+                </p>
+                <div class="code-pair">
+                  <div class="code-pair__item">
+                    <p class="label">Generated</p>
+                    <pre class="code"><code>export async function POST(req: Request) {
+  <span class="bad">// unverified: anyone can post here</span>
+  const event = JSON.parse(await req.text())
+
+  <span class="bad">// runs again on every retry</span>
+  await grantAccess(event.data.object.customer)
+}</code></pre>
+                  </div>
+                  <div class="code-pair__item">
+                    <p class="label">Fixed</p>
+                    <pre class="code"><code>export async function POST(req: Request) {
+  <span class="good">const event = stripe.webhooks
+    .constructEvent(body, sig, secret)</span>
+
+  await db.$transaction(async (tx) =&gt; {
+    try {
+      <span class="good">// unique id: a replay throws here</span>
+      await tx.processedEvent.create({
+        data: { id: event.id },
+      })
+    } catch {
+      return <span class="cm">// already handled, do nothing</span>
+    }
+    await grantAccess(tx, event.data.object)
+  })
+}</code></pre>
+                  </div>
+                </div>
+                <dl class="mode-panel__foot">
+                  <div class="kv"><dt>Costs you</dt><dd>Refunds, chargebacks, and the trust of the customers it happens to.</dd></div>
+                  <div class="kv"><dt>Fix time</dt><dd>1 day per webhook handler, including signature verification.</dd></div>
+                </dl>
+              </div>
+
+              <!-- 06 -->
+              <div class="mode-panel" role="tabpanel" id="p-index" aria-labelledby="t-index" tabindex="0" hidden>
+                <div class="mode-panel__head">
+                  <h2 class="h3">The query that reads the whole table</h2>
+                  <span class="sev sev--warn">degraded</span>
+                </div>
+                <p class="mode-panel__sym">
+                  <b>What you notice:</b> one screen is fine for most users and
+                  times out for your biggest one. The query has no limit and the
+                  column it filters on has no index, so the database scans every row.
+                </p>
+                <div class="code-pair">
+                  <div class="code-pair__item">
+                    <p class="label">Generated</p>
+                    <pre class="code"><code><span class="cm">// 1.2M rows, no index on user_id,
+// no limit, loads all of it into memory</span>
+<span class="bad">const events = await db.event.findMany({
+  where: { userId },
+})</span></code></pre>
+                  </div>
+                  <div class="code-pair__item">
+                    <p class="label">Fixed</p>
+                    <pre class="code"><code><span class="cm">-- migration</span>
+<span class="good">CREATE INDEX idx_event_user_created
+  ON event (user_id, created_at DESC);</span>
+
+<span class="cm">// and ask for a page, not the table</span>
+const events = await db.event.findMany({
+  where: { userId },
+  <span class="good">orderBy: { createdAt: 'desc' },
+  take: 50,</span>
+})</code></pre>
+                  </div>
+                </div>
+                <dl class="mode-panel__foot">
+                  <div class="kv"><dt>Costs you</dt><dd>Your largest and most valuable accounts, who are the ones who hit it first.</dd></div>
+                  <div class="kv"><dt>Fix time</dt><dd>Hours. This is usually the cheapest large win in a codebase.</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="pricing" class="chapter chapter--engagement" data-mood="value">
-        <div class="chapter__inner chapter__inner--wide">
-          <span class="chapter__eyebrow reveal">Engagement &amp; rates</span>
-          <h2 class="chapter__title reveal reveal-delay-1" data-i18n="pricing.title">Engagement and rates</h2>
-          <p class="chapter__lead reveal reveal-delay-2" data-i18n="pricing.intro">
-            Indicative USD starting points. Final fees depend on scope, integrations, compliance, and risk.
-          </p>
-          <p class="chapter__foot-note reveal reveal-delay-2" data-i18n="pricing.fx">
-            Invoices are in USD unless we agree otherwise in writing.
-          </p>
-          <ol id="pricing-root" class="engagement-stanzas" role="list"></ol>
-          <p class="chapter__cta reveal">
-            <a class="btn btn-primary mailto-guided" href="mailto:victorukeh1@gmail.com" data-i18n="pricing.cta">Discuss scope by email</a>
-            <a class="btn btn-ghost" href="rates.html">See the full rate card <span aria-hidden="true">→</span></a>
-          </p>
+      <!-- ---- the ladder -------------------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">The ladder</span>
+            <span class="plate__rail-note">Start anywhere. Most people start at the top.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">Four ways to work with me.</h2>
+            <ol class="ladder rv" role="list">
+              <li class="rung rung--lead">
+                <div class="rung__name">
+                  <h3 class="h4">Triage call</h3>
+                  <span class="rung__when">Start here</span>
+                </div>
+                <p class="rung__desc">
+                  Twenty minutes. You show me the symptom, I tell you what it
+                  probably is. <b>If you do not need me, I will say so on the call.</b>
+                </p>
+                <p class="rung__price">
+                  <span class="rung__amount">Free</span>
+                  <span class="rung__unit">20 minutes</span>
+                </p>
+              </li>
+              <li class="rung">
+                <div class="rung__name">
+                  <h3 class="h4">Code Health Check</h3>
+                  <span class="rung__when">When you want to know</span>
+                </div>
+                <p class="rung__desc">
+                  I read the codebase and send back a written, prioritised list:
+                  what is broken, what is about to break, what each one costs you.
+                  <b>The fee comes off whatever you do next.</b>
+                </p>
+                <p class="rung__price">
+                  <span class="rung__amount">$249</span>
+                  <span class="rung__unit">back in 48 hours</span>
+                </p>
+              </li>
+              <li class="rung">
+                <div class="rung__name">
+                  <h3 class="h4">Rescue Sprint</h3>
+                  <span class="rung__when">When something is on fire</span>
+                </div>
+                <p class="rung__desc">
+                  Fixed scope, fixed price, taken from the top of the health check.
+                  <b>You approve the list and the number before I start.</b>
+                </p>
+                <p class="rung__price">
+                  <span class="rung__amount">from $2,500</span>
+                  <span class="rung__unit">1 to 2 weeks</span>
+                </p>
+              </li>
+              <li class="rung">
+                <div class="rung__name">
+                  <h3 class="h4">On-call plan</h3>
+                  <span class="rung__when">When you want it to stay fixed</span>
+                </div>
+                <p class="rung__desc">
+                  Monthly. Monitoring, security updates, a budget of fix hours, and
+                  a stated response time. <b>One person who already knows your code.</b>
+                </p>
+                <p class="rung__price">
+                  <span class="rung__amount">from $499</span>
+                  <span class="rung__unit">per month</span>
+                </p>
+              </li>
+            </ol>
+            <div class="btn-row rv">
+              <a class="btn btn--ghost" href="rates.html">Full pricing and response times</a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="website-packages" class="chapter chapter--website-packages" data-mood="value">
-        <div class="chapter__inner chapter__inner--wide">
-          <span class="chapter__eyebrow reveal">Website packages</span>
-          <h2 class="chapter__title reveal reveal-delay-1">
-            The same backend discipline, priced for a website instead of a platform.
-          </h2>
-          <p class="chapter__lead reveal reveal-delay-2">
-            Most website bugs never look like backend bugs — until they do.
-          </p>
-          <ul class="war-stories reveal reveal-blur reveal-delay-2" role="list">
-            <li>An N+1 query nobody profiled, quietly tripling a page's load time for a year before anyone noticed.</li>
-            <li>A missing index on a 40 million row table that turned a two second report into a ten minute outage.</li>
-            <li>A synchronous call that should have been a queue, taking checkout down every time one vendor had a bad day.</li>
-          </ul>
-          <p class="chapter__lead reveal reveal-delay-2">
-            None of that shows up on a small site until it does. Pick a project type below to see what it costs to have that discipline on yours from day one.
-          </p>
-          <p class="chapter__foot-note reveal reveal-delay-2">
-            Priced in your currency when I can tell — Naira in Nigeria, Euros in the EU, Dollars everywhere else. Can't tell? You'll see Naira. Every figure is a starting point, renegotiated once we know your actual requirements.
-          </p>
-          <div id="project-type-grid" class="project-type-grid" role="list"></div>
-          <p class="website-packages-note reveal">
-            From here on, this is what I'll be writing about: backend systems, the seam where backend meets product, and the judgment calls nobody trains you for.
-          </p>
+      <!-- ---- how it runs ------------------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">How it runs</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">What working together is like.</h2>
+            <div class="prose rv">
+              <p>
+                You get one person, not an account manager and a rotating team. I
+                write in plain English, not tickets, because you are not an
+                engineer and should not have to become one to understand your own
+                product.
+              </p>
+              <p>
+                Work arrives in small pieces you can see. Every change is explained
+                in terms of what it does for you, with the technical reason
+                underneath it if you want that. Nothing goes live on a Friday
+                afternoon without you knowing it is going live.
+              </p>
+              <p>
+                You keep the keys, the repo and the accounts. If you want to stop,
+                you stop, and the written health check and documentation are yours.
+                I would rather you leave with something useful than feel stuck.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <dialog id="project-price-modal" class="project-modal" aria-labelledby="project-modal-title">
-        <form method="dialog" class="project-modal__form">
-          <button type="submit" class="project-modal__close" aria-label="Close">&times;</button>
-          <h3 id="project-modal-title" class="project-modal__title"></h3>
-          <p class="project-modal__for"></p>
-          <p class="project-modal__scope"></p>
-          <div class="project-modal__prices"></div>
-          <ul class="project-modal__features"></ul>
-          <p class="project-modal__disclaimer">
-            Renegotiable: the number above is a starting point. Final cost depends on scope, integrations, and what we find once we actually talk.
-          </p>
-          <a class="project-modal__cta" href="mailto:victorukeh1@gmail.com">Ask about this project <span aria-hidden="true">→</span></a>
-        </form>
-      </dialog>
-
-      <section class="chapter chapter--working-style" data-mood="human" aria-label="Working style">
-        <div class="chapter__inner">
-          <p class="working-style-line reveal reveal-blur" data-i18n="personality.inline">
-            I work in ways your team can actually follow. Async, documented, and shipped in slices small enough to review. EU and US morning overlap for calls; deployments and cutovers are planned and communicated, not surprise Friday pushes.
-          </p>
+      <!-- ---- what I don't do --------------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Not me</span>
+            <span class="plate__rail-note">Cheaper to say now than to discover in week two.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">What I am not the right person for.</h2>
+            <ul class="plan__list plan__list--neutral rv" role="list">
+              <li>
+                Visual design. I will make your app work and stay working. I will
+                not make it beautiful, and if that is the problem you have, you want
+                a designer.
+              </li>
+              <li>
+                Growth and marketing. I cannot get you users. A fast, reliable
+                product helps you keep them, which is a different job.
+              </li>
+              <li>
+                Rewriting from scratch because the code is ugly. Ugly code that
+                works is an asset. I will only recommend a rewrite if I can show you
+                it is cheaper than the repair.
+              </li>
+              <li>
+                Full production builds for funded companies with a team expectation.
+                I do this work and have done it at scale, but it needs a different
+                conversation and a longer runway. Ask me and I will tell you honestly
+                whether I am the right fit.
+              </li>
+              <li>
+                Finishing the product for you in a weekend. If something is genuinely
+                half-built, it takes the time it takes, and I would rather quote that
+                than discover it together later.
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section id="skills" class="chapter chapter--stack" data-mood="craft">
-        <div class="chapter__inner">
-          <span class="chapter__eyebrow reveal">Core stack</span>
-          <h2 class="chapter__title reveal reveal-delay-1" data-i18n="skills.title">Core stack</h2>
-          <p class="chapter__lead reveal reveal-delay-2" data-i18n="skills.coreIntro">
-            What I reach for on day one of a regulated backend or payments engagement—not an exhaustive inventory.
-          </p>
-          <ul class="chapter-tags reveal reveal-blur reveal-delay-2" role="list">
-            <li>TypeScript</li>
-            <li>Go</li>
-            <li>PostgreSQL</li>
-            <li>Redis</li>
-            <li>Kafka</li>
-            <li>NestJS</li>
-            <li>gRPC</li>
-            <li>AWS</li>
-            <li>Docker</li>
-            <li>Kubernetes</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="checklist-teaser" class="chapter chapter--checklist-teaser" data-mood="invite" aria-labelledby="checklist-teaser-heading">
-        <div class="chapter__inner">
-          <span class="chapter__eyebrow reveal">Free resource</span>
-          <h2 id="checklist-teaser-heading" class="chapter__title reveal reveal-delay-1" data-i18n="checklist.title">
-            Free one page backend checklist
-          </h2>
-          <p class="chapter__lead reveal reveal-delay-2" data-i18n="checklist.intro">
-            A self serve one page checklist for teams shipping production backends. No sales call, no email required to access.
-          </p>
-          <p class="chapter__cta reveal">
-            <a class="btn btn-ghost" href="checklist.html" data-i18n="servicesPage.checklistCta">Free one-page backend checklist</a>
-          </p>
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Next</span>
+          </div>
+          <div class="plate__body">
+            <div class="cta-plate rv">
+              <h2 class="h2">Recognise any of the six?</h2>
+              <p class="lede">
+                Most people recognise three. Book twenty minutes and I will tell you
+                which of them you actually have, and which can wait.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn--signal" data-booking href="contact.html">Book a triage call</a>
+                <a class="btn btn--ghost" href="rates.html">See pricing first</a>
+              </div>
+              <p data-booking-fallback hidden>Opens an email; I reply with times.</p>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p>© <span id="year"></span> Victor Ukeh</p>
-        <p class="footer-legal">
-          <a href="index.html">Home</a>
-          <span aria-hidden="true">·</span>
-          <a href="email-templates.html">Email templates</a>
-          <span aria-hidden="true">·</span>
-          <a href="privacy.html">Privacy Policy</a>
-        </p>
+    <footer class="site-foot">
+      <div class="foot-in">
+        <p>&copy; <span data-year>2026</span> Victor Ukeh &middot; senior backend engineer</p>
+        <ul class="foot-links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="work.html">Track record</a></li>
+          <li><a href="rates.html">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://github.com/victorukeh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
       </div>
     </footer>
 
-    <script src="vendor/aurora.js" defer></script>
-    <script src="vendor/ambient.js" defer></script>
-    <script src="i18n.js" defer></script>
-    <script src="i18n.fr-es-de.js" defer></script>
-    <script src="script.js" defer></script>
+    <script src="console.js" defer></script>
   </body>
 </html>

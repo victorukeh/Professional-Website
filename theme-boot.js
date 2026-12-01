@@ -1,4 +1,9 @@
 (function () {
+  /* Marks that JS is running, before first paint. console.css only hides
+     reveal elements under :root.js, so a no-JS visitor (or a crawler, or a
+     failed script) sees the full page instead of a blank one. */
+  try { document.documentElement.classList.add("js"); } catch (e) {}
+
   var k = "ukeh-portfolio-theme";
   try {
     var t = localStorage.getItem(k);

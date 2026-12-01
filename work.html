@@ -5,179 +5,378 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Case studies, production metrics, and a short experience track — Victor Ukeh, senior backend engineer."
+      content="No invented case studies. The real production record behind the rescue work: payment events processed once each, a million fault-tolerant jobs a day, and API latency held under growth."
     />
-    <title>Work · Victor Ukeh</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1c1e'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='15' font-weight='600' fill='%232997ff' font-family='system-ui,sans-serif'%3EU%3C/text%3E%3C/svg%3E" />
+    <title>Track record · Victor Ukeh</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://victorukeh.com/work.html" />
+    <meta property="og:title" content="Track record · Victor Ukeh" />
+    <meta
+      property="og:description"
+      content="The production record behind the rescue work, and what I look at first in a codebase. No fabricated client stories."
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Track record · Victor Ukeh" />
+    <meta
+      name="twitter:description"
+      content="The production record behind the rescue work, and what I look at first in a codebase."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0e13'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='17' font-weight='700' fill='%23f0a020' font-family='monospace'%3EU%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne:wght@800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=JetBrains+Mono:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap"
       rel="stylesheet"
     />
     <script src="theme-boot.js"></script>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="console.css" />
   </head>
-  <body data-page="work">
-    <canvas id="aurora-canvas" class="aurora-canvas" aria-hidden="true"></canvas>
-    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
-    <header class="site-header" id="site-header">
-      <div class="container header-inner">
-        <a href="index.html" class="logo-mark">Victor Ukeh</a>
-        <button
-          type="button"
-          class="nav-toggle"
-          id="nav-toggle"
-          aria-expanded="false"
-          aria-controls="primary-nav"
-          aria-label="Open menu"
-        >
-          <span class="nav-toggle-bars" aria-hidden="true"></span>
-        </button>
-        <nav class="nav" id="primary-nav" aria-label="Primary">
-          <a href="index.html" data-i18n="nav.home">Home</a>
-          <!-- <a href="intro.html" data-i18n="nav.video">Intro</a> -->
-          <a href="work.html" aria-current="page" data-i18n="nav.work">Work</a>
-          <a href="services.html" data-i18n="nav.services">Services</a>
-          <a href="rates.html" data-i18n="nav.pricing">Pricing</a>
-          <a href="contact.html" class="nav-cta" data-i18n="nav.contact">Contact</a>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-head">
+      <div class="head-in">
+        <a href="index.html" class="brand">
+          Victor Ukeh <span class="brand__role">AI-code rescue</span>
+        </a>
+        <nav class="nav" id="primary-nav" data-open="false" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="services.html">What breaks</a>
+          <a href="rates.html">Pricing</a>
+          <a href="work.html" aria-current="page">Track record</a>
+          <a href="contact.html" class="nav__cta">Start triage</a>
         </nav>
-        <div class="header-tools">
-          <label class="lang-label">
-            <span class="visually-hidden" data-i18n="nav.langAria">Language</span>
-            <select id="lang-select" class="lang-select" aria-label="Language"></select>
-          </label>
-          <button type="button" class="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
-            <span class="theme-icon" aria-hidden="true"></span>
+        <div class="head-tools">
+          <button type="button" class="icon-btn theme-btn" aria-label="Toggle colour theme" title="Toggle theme">
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19" />
+            </svg>
+            <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="icon-btn nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="Open menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
           </button>
         </div>
       </div>
     </header>
 
     <main id="main">
-      <section class="chapter chapter--opener" data-mood="threshold">
-        <div class="chapter__inner">
-          <figure class="chapter__photo chapter__photo--full reveal reveal-blur">
-            <img
-              src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=70"
-              alt=""
-              loading="eager"
-              decoding="async"
-              width="1600"
-              height="686"
-            />
-          </figure>
-          <span class="chapter__eyebrow reveal">Work</span>
-          <h1 class="chapter__title reveal reveal-delay-1" data-i18n="caseStudies.title">Selected work</h1>
-          <p class="chapter__lead reveal reveal-delay-2" data-i18n="caseStudies.intro">
-            Key results below. Full writeups will be made available when we connect.
-          </p>
+      <section class="plate plate--open">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Track record</span>
+            <span class="plate__rail-note">Read the first paragraph. It is the one that matters.</span>
+          </div>
+          <div class="plate__body">
+            <h1 class="h1 rv">What I have actually done.</h1>
+            <div class="prose rv">
+              <p>
+                <strong>I have no AI-rescue case studies to show you yet, and I am
+                not going to invent any.</strong> No borrowed logos, no testimonials
+                from people who do not exist, no "trusted by" row. This offer is new.
+                You deserve to know that before you pay me anything.
+              </p>
+              <p>
+                What I do have is a decade-adjacent career making backends survive
+                things: money moving, data that cannot be lost, systems that page
+                someone at 3am when they fail. Every failure pattern in a
+                Lovable or Cursor codebase is a smaller version of a failure I have
+                already had to fix with a regulator or a finance team watching.
+              </p>
+              <p>
+                Judge me on that, on the free triage call, and on the $249 health
+                check, which is deliberately cheap and deliberately written down so
+                you can see how I think before you commit to anything.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="case-studies" class="chapter chapter--cases" aria-labelledby="case-studies-heading" data-mood="craft">
-        <div class="chapter__inner chapter__inner--wide">
-          <h2 id="case-studies-heading" class="visually-hidden" data-i18n="caseStudies.title">Selected work</h2>
-          <ol id="case-studies-root" class="case-stanzas" role="list"></ol>
+      <!-- ---- the numbers ------------------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Numbers</span>
+            <span class="plate__rail-note">From production systems, and why each one is relevant to you.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">Four figures, and what they mean for a small app.</h2>
+            <dl class="metrics rv">
+              <div class="metric">
+                <dt class="metric__v">~10M / mo</dt>
+                <dd class="metric__b">
+                  <span class="metric__l">Payment events, each processed exactly once</span>
+                  <span class="metric__d">
+                    Event-driven savings flows built on payment events, made
+                    idempotent so a retry cannot double-apply. That is the same
+                    mechanism that stops your Stripe webhook billing a customer twice.
+                  </span>
+                </dd>
+              </div>
+              <div class="metric">
+                <dt class="metric__v">~1M / day</dt>
+                <dd class="metric__b">
+                  <span class="metric__l">Background jobs, fault tolerant</span>
+                  <span class="metric__d">
+                    High throughput with race conditions removed at the job layer.
+                    It is why emails send once, balances stay correct, and a deploy
+                    mid-job does not corrupt anything.
+                  </span>
+                </dd>
+              </div>
+              <div class="metric">
+                <dt class="metric__v">&lt;250ms</dt>
+                <dd class="metric__b">
+                  <span class="metric__l">API latency target, held while scaling</span>
+                  <span class="metric__d">
+                    Kept as savings flows grew, through query and index work. This is
+                    almost always what sits behind a page that used to be fast and
+                    is not any more.
+                  </span>
+                </dd>
+              </div>
+              <div class="metric">
+                <dt class="metric__v">0</dt>
+                <dd class="metric__b">
+                  <span class="metric__l">Fraud cases on products I was responsible for</span>
+                  <span class="metric__d">
+                    Security treated as a build requirement rather than a later
+                    audit. The equivalent for you is not shipping your secret key to
+                    the browser in the first place.
+                  </span>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </section>
 
-      <section id="stats" class="chapter chapter--metrics" aria-labelledby="stats-heading" data-mood="value">
-        <div class="chapter__inner">
-          <span class="chapter__eyebrow reveal">The record</span>
-          <h2 id="stats-heading" class="chapter__title reveal reveal-delay-1" data-i18n="stats.title">
-            Outcomes that survived production
-          </h2>
-          <p class="chapter__lead reveal reveal-delay-2" data-i18n="stats.intro">
-            Figures from production systems, not slide decks.
-          </p>
-          <dl class="metric-lines" role="list">
-            <div class="metric-line reveal reveal-blur" role="listitem">
-              <dt class="metric-line__value" data-i18n="stats.s1v">&lt;250ms</dt>
-              <dd class="metric-line__body">
-                <span class="metric-line__label" data-i18n="stats.s1l">API latency target</span>
-                <span class="metric-line__detail" data-i18n="stats.s1d">Kept while scaling savings flows</span>
-              </dd>
+      <!-- ---- the track --------------------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">The track</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">Where that came from.</h2>
+            <ol class="track rv" role="list">
+              <li>
+                <span class="track__when">Now</span>
+                <div class="track__what">
+                  <span class="track__role">Savings and payments backend</span>
+                  <p class="track__detail">
+                    Event-driven savings built on top of payment events, with
+                    idempotency and reconciliation as first-order requirements rather
+                    than things added after the first incident.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="track__when">Before that</span>
+                <div class="track__what">
+                  <span class="track__role">GetStac &middot; high-growth marketplace</span>
+                  <p class="track__detail">
+                    Marketplace backend work: multi-role systems, payouts, and the
+                    kind of business logic that is easy to get subtly wrong and
+                    expensive to correct once money has moved through it.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="track__when">Before that</span>
+                <div class="track__what">
+                  <span class="track__role">Moniepoint &middot; Cash Back</span>
+                  <p class="track__detail">
+                    Consumer-facing financial product at scale, in an organisation
+                    where downtime is measured in lost transactions and the finance
+                    team notices immediately.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="track__when">Earlier</span>
+                <div class="track__what">
+                  <span class="track__role">Regulated cash operations</span>
+                  <p class="track__detail">
+                    The chapter that taught me audit trails, double-entry thinking
+                    and why "it worked when I tested it" is not an acceptable
+                    sentence when real money is involved.
+                  </p>
+                </div>
+              </li>
+            </ol>
+            <p class="note rv">
+              Full detail, dates and references are in the CV, and I am happy to walk
+              through any of it on the call.
+            </p>
+            <div class="btn-row rv">
+              <a
+                class="btn btn--ghost"
+                href="https://drive.google.com/file/d/11cjpkQed3dwuqJKyZepzCy2v7eC3gN2m/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Download the CV</a
+              >
             </div>
-            <div class="metric-line reveal reveal-blur reveal-delay-1" role="listitem">
-              <dt class="metric-line__value" data-i18n="stats.s2v">~10M / mo</dt>
-              <dd class="metric-line__body">
-                <span class="metric-line__label" data-i18n="stats.s2l">Event-driven requests</span>
-                <span class="metric-line__detail" data-i18n="stats.s2d">Idempotent savings on payment events</span>
-              </dd>
-            </div>
-            <div class="metric-line reveal reveal-blur reveal-delay-2" role="listitem">
-              <dt class="metric-line__value" data-i18n="stats.s3v">0%</dt>
-              <dd class="metric-line__body">
-                <span class="metric-line__label" data-i18n="stats.s3l">Fraud cases</span>
-                <span class="metric-line__detail" data-i18n="stats.s3d">Security posture on critical products</span>
-              </dd>
-            </div>
-            <div class="metric-line reveal reveal-blur reveal-delay-3" role="listitem">
-              <dt class="metric-line__value" data-i18n="stats.s4v">~1M jobs / day</dt>
-              <dd class="metric-line__body">
-                <span class="metric-line__label" data-i18n="stats.s4l">Fault-tolerant jobs</span>
-                <span class="metric-line__detail" data-i18n="stats.s4d">High throughput with race conditions removed at the job layer</span>
-              </dd>
-            </div>
-          </dl>
+          </div>
         </div>
       </section>
 
-      <section id="experience" class="chapter chapter--track" data-mood="craft">
-        <div class="chapter__inner">
-          <span class="chapter__eyebrow reveal">The track</span>
-          <h2 class="chapter__title reveal reveal-delay-1" data-i18n="exp.title">The track</h2>
-          <p class="chapter__lead reveal reveal-delay-2" data-i18n="exp.introShort">
-            Four stops: current savings work, a high-growth marketplace role, Moniepoint Cash Back, and the regulated cash chapter before that.
-          </p>
-          <ol id="experience-timeline" class="track-stanzas" role="list"></ol>
+      <!-- ---- method ------------------------------------------------------ -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Method</span>
+            <span class="plate__rail-note">Since you cannot judge me on case studies yet, judge me on this.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">The first eight things I look at in your repo.</h2>
+            <p class="lede rv">
+              In this order, because this is the order in which the damage gets
+              expensive. Most of it takes under two hours and it is the bulk of what
+              the health check tells you.
+            </p>
+            <ol class="track rv" role="list">
+              <li>
+                <span class="track__when">First</span>
+                <div class="track__what">
+                  <span class="track__role">Secrets</span>
+                  <p class="track__detail">
+                    Anything in the client bundle, committed to the repo, or sitting
+                    in a public environment variable. This is checked first because
+                    it is the one thing that can be exploited while we are still
+                    talking.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="track__when">Then</span>
+                <div class="track__what">
+                  <span class="track__role">Authorisation on every route</span>
+                  <p class="track__detail">
+                    Not "is there a login", but whether each endpoint checks that
+                    this particular user may see this particular record.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="track__when">Then</span>
+                <div class="track__what">
+                  <span class="track__role">Backups, and whether a restore has been tried</span>
+                  <p class="track__detail">
+                    An untested backup is a rumour. This is where I find out whether
+                    a bad deploy is recoverable or final.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="track__when">Then</span>
+                <div class="track__what">
+                  <span class="track__role">Money paths</span>
+                  <p class="track__detail">
+                    Webhook signature verification, idempotency, and what happens
+                    when the provider retries. Double-charges are the fastest way to
+                    lose a customer permanently.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="track__when">Then</span>
+                <div class="track__what">
+                  <span class="track__role">Schema history</span>
+                  <p class="track__detail">
+                    Whether migrations exist at all, and whether anyone has ever run
+                    a destructive push against production.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="track__when">Then</span>
+                <div class="track__what">
+                  <span class="track__role">The slowest queries</span>
+                  <p class="track__detail">
+                    Missing indexes, queries inside loops, and anything reading a
+                    whole table. Usually the cheapest performance win available.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="track__when">Then</span>
+                <div class="track__what">
+                  <span class="track__role">Whether you would know it broke</span>
+                  <p class="track__detail">
+                    Error tracking and uptime monitoring. Finding out from a customer
+                    is a solvable problem and almost nobody has solved it.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="track__when">Last</span>
+                <div class="track__what">
+                  <span class="track__role">What stops a regression shipping</span>
+                  <p class="track__detail">
+                    Tests, types and review on the handful of paths that genuinely
+                    matter. This is what stops the model rewriting something that
+                    worked and nobody noticing for a week.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
         </div>
       </section>
 
-      <section class="chapter chapter--invite" data-mood="invite">
-        <div class="chapter__inner">
-          <span class="chapter__eyebrow reveal">Where to next</span>
-          <h2 class="chapter__title reveal reveal-delay-1">Curious to see the rest?</h2>
-          <ol class="chapter-nav" role="list">
-            <li class="chapter-nav__item reveal reveal-blur">
-              <a class="chapter-nav__link" href="services.html">
-                <span class="chapter-nav__num">01</span>
-                <span class="chapter-nav__title" data-i18n="nav.services">Services</span>
-                <span class="chapter-nav__desc" data-i18n="home.hubServicesDesc">Offerings, rates, and stack.</span>
-                <span class="chapter-nav__arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li class="chapter-nav__item reveal reveal-blur reveal-delay-1">
-              <a class="chapter-nav__link chapter-nav__link--primary" href="contact.html">
-                <span class="chapter-nav__num">02</span>
-                <span class="chapter-nav__title" data-i18n="nav.contact">Contact</span>
-                <span class="chapter-nav__desc" data-i18n="home.hubContactDesc">Book a call or send a note.</span>
-                <span class="chapter-nav__arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-          </ol>
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Next</span>
+          </div>
+          <div class="plate__body">
+            <div class="cta-plate rv">
+              <h2 class="h2">Try me on the cheap thing first.</h2>
+              <p class="lede">
+                That is what the free call and the $249 health check are for. You see
+                exactly how I think and what I find, for less than a month of your AI
+                tooling, before anything bigger is on the table.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn--signal" data-booking href="contact.html">Book a triage call</a>
+                <a class="btn btn--ghost" href="rates.html">See pricing</a>
+              </div>
+              <p data-booking-fallback hidden>Opens an email; I reply with times.</p>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p>© <span id="year"></span> Victor Ukeh</p>
-        <p class="footer-legal">
-          <a href="index.html">Home</a>
-          <span aria-hidden="true">·</span>
-          <a href="email-templates.html">Email templates</a>
-          <span aria-hidden="true">·</span>
-          <a href="privacy.html">Privacy Policy</a>
-        </p>
+    <footer class="site-foot">
+      <div class="foot-in">
+        <p>&copy; <span data-year>2026</span> Victor Ukeh &middot; senior backend engineer</p>
+        <ul class="foot-links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">What breaks</a></li>
+          <li><a href="rates.html">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://linkedin.com/in/victor-ukeh" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
       </div>
     </footer>
 
-    <script src="vendor/aurora.js" defer></script>
-    <script src="vendor/ambient.js" defer></script>
-    <script src="i18n.js" defer></script>
-    <script src="i18n.fr-es-de.js" defer></script>
-    <script src="script.js" defer></script>
+    <script src="console.js" defer></script>
   </body>
 </html>

@@ -27,8 +27,12 @@
 /* ---- hero: the field sits behind the existing grid -------------------------- */
 
 /* console.css gives .hero position:relative and a ::before instrument grid at
-   the default stacking level. The canvas slots underneath both. */
-.field {
+   the default stacking level. The canvas slots underneath both.
+
+   Named .sigfield, not .field: console.css already uses .field for the form
+   label wrapper, and this file loads after it, so the short name silently
+   absolutely-positioned every form field on contact.html. */
+.sigfield {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -41,7 +45,7 @@
     radial-gradient(90% 70% at 15% 95%, rgba(59, 82, 107, 0.18) 0%, transparent 62%);
 }
 
-.field__canvas {
+.sigfield__canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -52,7 +56,7 @@
 /* graphics.js adds this only once the context is live and the first frame has
    been drawn, so the canvas never flashes an unpainted black rectangle over
    the gradient it is replacing. */
-.field__canvas.is-live {
+.sigfield__canvas.is-live {
   opacity: 1;
 }
 

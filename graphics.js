@@ -27,7 +27,7 @@
   /* ---- 1. hero signal field ------------------------------------------------- */
 
   (function field() {
-    var canvas = $(".field__canvas");
+    var canvas = $(".sigfield__canvas");
     if (!canvas || !window.SignalField) return;
 
     var currentTheme = function () {

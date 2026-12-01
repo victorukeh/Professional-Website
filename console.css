@@ -1870,6 +1870,13 @@ table.matrix .is-pick {
   }
 }
 
+/* The <li> stretches to the grid row height; without this the <a> inside it
+   sizes to its own content, so a card with one line of copy ends up visibly
+   shorter than its neighbours. */
+.routes > li {
+  display: grid;
+}
+
 .route {
   display: flex;
   flex-direction: column;

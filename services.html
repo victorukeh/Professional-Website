@@ -31,9 +31,11 @@
     />
     <script src="theme-boot.js"></script>
     <link rel="stylesheet" href="console.css" />
+    <link rel="stylesheet" href="graphics.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
 
     <header class="site-head">
       <div class="head-in">
@@ -96,7 +98,7 @@
       </section>
 
       <!-- ---- failure-mode explorer --------------------------------------- -->
-      <section class="plate">
+      <section class="plate plate--lit">
         <div class="plate-in">
           <div class="plate__rail">
             <span class="plate__idx">The six</span>
@@ -453,7 +455,7 @@ const events = await db.event.findMany({
               </li>
             </ol>
             <div class="btn-row rv">
-              <a class="btn btn--ghost" href="rates.html">Full pricing and response times</a>
+              <a class="btn btn--ghost magnetic" href="rates.html">Full pricing and response times</a>
             </div>
           </div>
         </div>
@@ -543,8 +545,8 @@ const events = await db.event.findMany({
                 which of them you actually have, and which can wait.
               </p>
               <div class="btn-row">
-                <a class="btn btn--signal" data-booking href="contact.html">Book a triage call</a>
-                <a class="btn btn--ghost" href="rates.html">See pricing first</a>
+                <a class="btn btn--signal magnetic" data-booking href="contact.html">Book a triage call</a>
+                <a class="btn btn--ghost magnetic" href="rates.html">See pricing first</a>
               </div>
               <p data-booking-fallback hidden>Opens an email; I reply with times.</p>
             </div>
@@ -568,5 +570,6 @@ const events = await db.event.findMany({
     </footer>
 
     <script src="console.js" defer></script>
+    <script src="graphics.js" defer></script>
   </body>
 </html>

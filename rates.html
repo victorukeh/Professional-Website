@@ -31,9 +31,11 @@
     />
     <script src="theme-boot.js"></script>
     <link rel="stylesheet" href="console.css" />
+    <link rel="stylesheet" href="graphics.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
 
     <header class="site-head">
       <div class="head-in">
@@ -98,7 +100,7 @@
       </section>
 
       <!-- ---- the ladder -------------------------------------------------- -->
-      <section class="plate">
+      <section class="plate plate--lit">
         <div class="plate-in">
           <div class="plate__rail">
             <span class="plate__idx">One-off</span>
@@ -106,7 +108,7 @@
           <div class="plate__body">
             <h2 class="h2 rv">Start small. Nobody signs a retainer on day one.</h2>
             <ol class="ladder rv" role="list">
-              <li class="rung rung--lead">
+              <li class="rung rung--lead sheen">
                 <div class="rung__name">
                   <h3 class="h4">Triage call</h3>
                   <span class="rung__when">Start here</span>
@@ -121,7 +123,7 @@
                   <span class="rung__unit">30 minutes</span>
                 </p>
               </li>
-              <li class="rung">
+              <li class="rung sheen">
                 <div class="rung__name">
                   <h3 class="h4">Code Health Check</h3>
                   <span class="rung__when">Most common first step</span>
@@ -138,7 +140,7 @@
                   <span class="rung__unit">back in 48 hours</span>
                 </p>
               </li>
-              <li class="rung">
+              <li class="rung sheen">
                 <div class="rung__name">
                   <h3 class="h4">Rescue Sprint</h3>
                   <span class="rung__when">When something is losing you money</span>
@@ -201,7 +203,7 @@
                   <li>A monthly note on what changed and what I am watching</li>
                 </ul>
                 <p class="plan__foot">
-                  <a class="btn btn--ghost" data-booking href="contact.html">Talk it through</a>
+                  <a class="btn btn--ghost magnetic" data-booking href="contact.html">Talk it through</a>
                 </p>
               </li>
 
@@ -226,7 +228,7 @@
                   <li>A quarterly review of where it will strain next</li>
                 </ul>
                 <p class="plan__foot">
-                  <a class="btn btn--signal" data-booking href="contact.html">Talk it through</a>
+                  <a class="btn btn--signal magnetic" data-booking href="contact.html">Talk it through</a>
                 </p>
               </li>
 
@@ -251,7 +253,7 @@
                   <li>Direct line, and I am across releases before they ship</li>
                 </ul>
                 <p class="plan__foot">
-                  <a class="btn btn--ghost" data-booking href="contact.html">Talk it through</a>
+                  <a class="btn btn--ghost magnetic" data-booking href="contact.html">Talk it through</a>
                 </p>
               </li>
             </ul>
@@ -418,8 +420,8 @@
                 check, and sometimes it is nothing at all.
               </p>
               <div class="btn-row">
-                <a class="btn btn--signal" data-booking href="contact.html">Book a triage call</a>
-                <a class="btn btn--ghost" data-email-brief="Code Health Check" href="contact.html">
+                <a class="btn btn--signal magnetic" data-booking href="contact.html">Book a triage call</a>
+                <a class="btn btn--ghost magnetic" data-email-brief="Code Health Check" href="contact.html">
                   Email a brief instead
                 </a>
               </div>
@@ -445,5 +447,6 @@
     </footer>
 
     <script src="console.js" defer></script>
+    <script src="graphics.js" defer></script>
   </body>
 </html>

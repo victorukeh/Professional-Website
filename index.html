@@ -31,9 +31,11 @@
     />
     <script src="theme-boot.js"></script>
     <link rel="stylesheet" href="console.css" />
+    <link rel="stylesheet" href="graphics.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
 
     <header class="site-head">
       <div class="head-in">
@@ -75,6 +77,9 @@
     <main id="main">
       <!-- ---- hero: the thesis is a console you can operate ---------------- -->
       <section class="hero">
+        <div class="field" aria-hidden="true">
+          <canvas class="field__canvas"></canvas>
+        </div>
         <div class="hero-in">
           <div class="hero__copy">
             <span class="status">Taking 2 rescue clients this month</span>
@@ -93,10 +98,10 @@
               generated code gets wrong.
             </p>
             <div class="btn-row">
-              <a class="btn btn--signal" data-booking href="contact.html">
+              <a class="btn btn--signal magnetic" data-booking href="contact.html">
                 Book a 30-minute triage call
               </a>
-              <a class="btn btn--ghost" href="rates.html">What it costs</a>
+              <a class="btn btn--ghost magnetic" href="rates.html">What it costs</a>
             </div>
             <p data-booking-fallback hidden>Opens an email; I reply with times.</p>
             <ul class="hero__tools" role="list">
@@ -124,7 +129,7 @@
       </section>
 
       <!-- ---- the problem ------------------------------------------------- -->
-      <section class="plate">
+      <section class="plate plate--lit">
         <div class="plate-in">
           <div class="plate__rail">
             <span class="plate__idx">The problem</span>
@@ -157,6 +162,107 @@
               better than it was a year ago. It is not yet better than a person who
               has been paged at 3am for a double-charged customer.
             </p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ---- the diagram: where generated code actually breaks ----------- -->
+      <section class="plate plate--lit">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">The shape of it</span>
+            <span class="plate__rail-note">Five boxes. Three of them are where I get called.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">Every one of these apps has the same five boxes.</h2>
+            <p class="prose rv">
+              The generator gets the boxes right. What it does not get right is what
+              happens between them when a request arrives twice, a worker dies
+              halfway, or a query that was fine at five rows meets thirty thousand.
+            </p>
+
+            <figure class="diagram">
+              <div class="diagram__scroll">
+              <svg
+                class="diagram__svg"
+                viewBox="0 22 900 268"
+                role="img"
+                aria-labelledby="dg-title dg-desc"
+              >
+                <title id="dg-title">The five services in a typical AI-generated app</title>
+                <desc id="dg-desc">
+                  A client calls an API, which writes to Postgres and pushes jobs onto a
+                  queue that a worker consumes, with a retry path from the worker back to
+                  the queue. Three failure points are marked: the API can charge the same
+                  customer twice, the queue can drop a job silently, and an unbounded
+                  query can take the database down.
+                </desc>
+
+                <!-- retry arc, drawn first so the nodes sit on top of it -->
+                <path class="dg-edge" data-len style="--i:4"
+                      d="M 631 110 C 631 44, 446 44, 446 110" />
+                <path class="dg-pulse" data-len style="--i:4"
+                      d="M 631 110 C 631 44, 446 44, 446 110" />
+                <text class="dg-label" x="538" y="38" text-anchor="middle">RETRY</text>
+
+                <!-- straight hops -->
+                <path class="dg-edge" data-len style="--i:0" d="M 140 139 H 197" />
+                <path class="dg-pulse" data-len style="--i:0" d="M 140 139 H 197" />
+                <path class="dg-edge" data-len style="--i:1" d="M 325 139 H 382" />
+                <path class="dg-pulse" data-len style="--i:1" d="M 325 139 H 382" />
+                <path class="dg-edge" data-len style="--i:2" d="M 510 139 H 567" />
+                <path class="dg-pulse" data-len style="--i:2" d="M 510 139 H 567" />
+                <path class="dg-edge" data-len style="--i:3" d="M 695 139 H 752" />
+                <path class="dg-pulse" data-len style="--i:3" d="M 695 139 H 752" />
+
+                <g class="dg-node">
+                  <rect x="12" y="110" width="128" height="58" rx="7" />
+                  <text x="76" y="134" text-anchor="middle">CLIENT<tspan class="dg-sub" x="76" y="152">payment form</tspan></text>
+                </g>
+                <g class="dg-node dg-node--risk">
+                  <rect x="197" y="110" width="128" height="58" rx="7" />
+                  <text x="261" y="134" text-anchor="middle">API<tspan class="dg-sub" x="261" y="152">route handler</tspan></text>
+                </g>
+                <g class="dg-node dg-node--risk">
+                  <rect x="382" y="110" width="128" height="58" rx="7" />
+                  <text x="446" y="134" text-anchor="middle">QUEUE<tspan class="dg-sub" x="446" y="152">background jobs</tspan></text>
+                </g>
+                <g class="dg-node">
+                  <rect x="567" y="110" width="128" height="58" rx="7" />
+                  <text x="631" y="134" text-anchor="middle">WORKER<tspan class="dg-sub" x="631" y="152">emails, exports</tspan></text>
+                </g>
+                <g class="dg-node dg-node--risk">
+                  <rect x="752" y="110" width="128" height="58" rx="7" />
+                  <text x="816" y="134" text-anchor="middle">POSTGRES<tspan class="dg-sub" x="816" y="152">source of truth</tspan></text>
+                </g>
+
+                <!-- failure callouts, staggered in depth so the labels clear -->
+                <g class="dg-flag">
+                  <line x1="261" y1="168" x2="261" y2="196" />
+                  <circle cx="261" cy="199" r="2.5" />
+                  <text x="272" y="203">no idempotency key &rarr; the same customer pays twice</text>
+                </g>
+                <g class="dg-flag">
+                  <line x1="446" y1="168" x2="446" y2="232" />
+                  <circle cx="446" cy="235" r="2.5" />
+                  <text x="457" y="239">job throws, nothing catches it, the row is gone</text>
+                </g>
+                <g class="dg-flag">
+                  <line x1="816" y1="168" x2="816" y2="268" />
+                  <circle cx="816" cy="271" r="2.5" />
+                  <text x="805" y="275" text-anchor="end">one unbounded query and the pool is exhausted</text>
+                </g>
+              </svg>
+              </div>
+              <p class="diagram__hint">Scroll the diagram sideways &rarr;</p>
+
+              <figcaption class="diagram__caption">
+                Marked in red: the three failure modes I am called in for most. Each one
+                is invisible in a demo, and each one is a line or two of code once you
+                know it is the problem. Finding out it is the problem is the job.
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -434,5 +540,7 @@
     </footer>
 
     <script src="console.js" defer></script>
+    <script src="vendor/signal-field.js" defer></script>
+    <script src="graphics.js" defer></script>
   </body>
 </html>

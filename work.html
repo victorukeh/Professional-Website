@@ -31,9 +31,11 @@
     />
     <script src="theme-boot.js"></script>
     <link rel="stylesheet" href="console.css" />
+    <link rel="stylesheet" href="graphics.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
 
     <header class="site-head">
       <div class="head-in">
@@ -106,7 +108,7 @@
       </section>
 
       <!-- ---- the numbers ------------------------------------------------- -->
-      <section class="plate">
+      <section class="plate plate--lit">
         <div class="plate-in">
           <div class="plate__rail">
             <span class="plate__idx">Numbers</span>
@@ -115,8 +117,8 @@
           <div class="plate__body">
             <h2 class="h2 rv">Four figures, and what they mean for a small app.</h2>
             <dl class="metrics rv">
-              <div class="metric">
-                <dt class="metric__v">~10M / mo</dt>
+              <div class="metric sheen">
+                <dt class="metric__v tick" data-tick="10" data-tick-prefix="~" data-tick-suffix="M / mo">~10M / mo</dt>
                 <dd class="metric__b">
                   <span class="metric__l">Payment events, each processed exactly once</span>
                   <span class="metric__d">
@@ -126,8 +128,8 @@
                   </span>
                 </dd>
               </div>
-              <div class="metric">
-                <dt class="metric__v">~1M / day</dt>
+              <div class="metric sheen">
+                <dt class="metric__v tick" data-tick="1" data-tick-prefix="~" data-tick-suffix="M / day">~1M / day</dt>
                 <dd class="metric__b">
                   <span class="metric__l">Background jobs, fault tolerant</span>
                   <span class="metric__d">
@@ -137,8 +139,8 @@
                   </span>
                 </dd>
               </div>
-              <div class="metric">
-                <dt class="metric__v">&lt;250ms</dt>
+              <div class="metric sheen">
+                <dt class="metric__v tick" data-tick="250" data-tick-prefix="&lt;" data-tick-suffix="ms">&lt;250ms</dt>
                 <dd class="metric__b">
                   <span class="metric__l">API latency target, held while scaling</span>
                   <span class="metric__d">
@@ -148,7 +150,7 @@
                   </span>
                 </dd>
               </div>
-              <div class="metric">
+              <div class="metric sheen">
                 <dt class="metric__v">0</dt>
                 <dd class="metric__b">
                   <span class="metric__l">Fraud cases on products I was responsible for</span>
@@ -224,7 +226,7 @@
             </p>
             <div class="btn-row rv">
               <a
-                class="btn btn--ghost"
+                class="btn btn--ghost magnetic"
                 href="https://drive.google.com/file/d/11cjpkQed3dwuqJKyZepzCy2v7eC3gN2m/view?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -353,8 +355,8 @@
                 tooling, before anything bigger is on the table.
               </p>
               <div class="btn-row">
-                <a class="btn btn--signal" data-booking href="contact.html">Book a triage call</a>
-                <a class="btn btn--ghost" href="rates.html">See pricing</a>
+                <a class="btn btn--signal magnetic" data-booking href="contact.html">Book a triage call</a>
+                <a class="btn btn--ghost magnetic" href="rates.html">See pricing</a>
               </div>
               <p data-booking-fallback hidden>Opens an email; I reply with times.</p>
             </div>
@@ -378,5 +380,6 @@
     </footer>
 
     <script src="console.js" defer></script>
+    <script src="graphics.js" defer></script>
   </body>
 </html>

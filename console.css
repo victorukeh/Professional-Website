@@ -216,7 +216,7 @@ h4 {
 }
 
 .h1 {
-  font-size: clamp(2.3rem, 1.3rem + 4.1vw, 4.1rem);
+  font-size: clamp(2.4rem, 1.2rem + 4.6vw, 4.6rem);
   font-weight: 800;
 }
 
@@ -471,7 +471,7 @@ strong {
 .plate-in {
   max-width: var(--max);
   margin: 0 auto;
-  padding: clamp(3rem, 6vw, 5.5rem) 1.25rem;
+  padding: clamp(3.25rem, 7vw, 6.5rem) 1.25rem;
   display: grid;
   gap: 1.5rem;
 }
@@ -697,6 +697,17 @@ strong {
   }
 }
 
+/* A single-column hero, used where there is no second grid child (no art,
+   no console) — more width for the copy, more quiet around it. */
+.hero-in--single {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.hero--plain {
+  border-bottom: 1px solid var(--line);
+}
+
 .hero__copy {
   display: flex;
   flex-direction: column;
@@ -716,6 +727,10 @@ strong {
   }
 }
 
+.hero__copy--wide {
+  max-width: 46rem;
+}
+
 .hero__h1 .accent {
   color: var(--signal);
 }
@@ -724,15 +739,6 @@ strong {
   font-size: clamp(1.0625rem, 1rem + 0.5vw, 1.25rem);
   line-height: 1.55;
   max-width: 44ch;
-  margin: 0;
-}
-
-.hero__sub {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.7;
-  color: var(--slate);
-  max-width: 46ch;
   margin: 0;
 }
 
@@ -753,335 +759,6 @@ strong {
   padding: 0.25rem 0.5rem;
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
-}
-
-/* ---- console (triage widget) ---------------------------------------------- */
-
-.console {
-  background: var(--plate);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-
-.console__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.6rem 0.9rem;
-  background: var(--plate-2);
-  border-bottom: 1px solid var(--line);
-}
-
-.console__title {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--paper);
-}
-
-.console__body {
-  padding: 1rem 0.9rem 1.1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.console__q {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--slate);
-  margin: 0;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.chip {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.3;
-  text-align: left;
-  padding: 0.45rem 0.65rem;
-  background: var(--plate-2);
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  color: var(--slate);
-  cursor: pointer;
-  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
-}
-
-.chip:hover {
-  color: var(--paper);
-  border-color: var(--line-strong);
-}
-
-.chip[aria-pressed="true"] {
-  background: var(--signal-wash);
-  border-color: var(--signal-edge);
-  color: var(--signal);
-}
-
-.readout {
-  border-top: 1px dashed var(--line-strong);
-  padding-top: 0.9rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.readout__empty {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--slate-dim);
-  margin: 0;
-}
-
-.readout__line {
-  display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
-  gap: 0.75rem;
-  align-items: start;
-}
-
-.readout__k {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--slate-dim);
-  padding-top: 0.2rem;
-}
-
-.readout__v {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.55;
-  color: var(--paper);
-  margin: 0;
-}
-
-.readout__v ul {
-  margin: 0;
-  padding-left: 1.1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.readout__cta {
-  margin-top: 0.2rem;
-}
-
-/* ---- meter (AI spend vs retainer) ----------------------------------------- */
-
-.meter {
-  display: grid;
-  gap: 1.25rem;
-}
-
-@media (min-width: 860px) {
-  .meter {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: 2rem;
-    align-items: start;
-  }
-}
-
-.meter__tools {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
-  gap: 0.4rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.tool {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.55rem 0.7rem;
-  background: var(--plate);
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  cursor: pointer;
-  transition: border-color 0.14s ease, background 0.14s ease;
-}
-
-.tool:hover {
-  border-color: var(--line-strong);
-}
-
-.tool:has(input:checked) {
-  border-color: var(--signal-edge);
-  background: var(--signal-wash);
-}
-
-.tool:has(input:focus-visible) {
-  outline: 2px solid var(--signal);
-  outline-offset: 2px;
-}
-
-.tool input {
-  appearance: none;
-  flex: none;
-  width: 0.95rem;
-  height: 0.95rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 3px;
-  background: transparent;
-  cursor: pointer;
-  position: relative;
-}
-
-.tool input:checked {
-  background: var(--signal);
-  border-color: var(--signal);
-}
-
-.tool input:checked::after {
-  content: "";
-  position: absolute;
-  left: 3px;
-  top: 0px;
-  width: 4px;
-  height: 8px;
-  border: solid var(--on-signal);
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(40deg);
-}
-
-.tool__name {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--paper);
-  margin-right: auto;
-}
-
-.tool__price {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  color: var(--slate);
-  font-variant-numeric: tabular-nums;
-}
-
-.tool--other {
-  cursor: default;
-  grid-column: 1 / -1;
-}
-
-.tool--other .tool__price {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.1rem;
-}
-
-.tool--other input {
-  width: 4.5rem;
-  padding: 0.1rem 0.3rem;
-  background: var(--plate-2);
-  border: 1px solid var(--line-strong);
-  border-radius: 3px;
-  color: var(--paper);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-
-.meter__out {
-  background: var(--plate);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-lg);
-  padding: 1.1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  box-shadow: var(--shadow);
-}
-
-.meter__total {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-}
-
-.meter__num {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--signal);
-  font-variant-numeric: tabular-nums;
-}
-
-.meter__unit {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--slate);
-}
-
-.bars {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.bar__head {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  color: var(--slate);
-  margin-bottom: 0.3rem;
-}
-
-.bar__head b {
-  color: var(--paper);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.bar__track {
-  height: 8px;
-  background: var(--plate-3);
-  border-radius: 99px;
-  overflow: hidden;
-}
-
-.bar__fill {
-  height: 100%;
-  border-radius: 99px;
-  transition: width 0.4s cubic-bezier(0.3, 0.9, 0.3, 1);
-}
-
-.bar__fill--tools {
-  background: var(--slate);
-}
-
-.bar__fill--plan {
-  background: var(--signal);
-}
-
-.meter__verdict {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.6;
-  color: var(--paper);
-  margin: 0;
-  padding-top: 0.9rem;
-  border-top: 1px dashed var(--line-strong);
 }
 
 /* ---- failure-mode explorer ------------------------------------------------- */
@@ -1433,11 +1110,50 @@ strong {
   box-shadow: inset 0 2px 0 var(--signal);
 }
 
+/* A single plan card shown on its own, outside the .plans grid (the home
+   page's risk section) — kept narrow so it doesn't stretch to full measure. */
+.plan--solo {
+  max-width: 30rem;
+}
+
 .plan__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+}
+
+/* Tier badges, not severity pills: a pricing tier isn't a bug, so it never
+   borrows .sev's full red/amber/green trio (that reads as problem severity).
+   "Entry" gets a standalone green — go, available, low commitment — with no
+   red counterpart anywhere nearby to turn it into a severity scale. */
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+}
+
+.tier-badge--entry {
+  color: var(--ok);
+  background: var(--ok-wash);
+}
+
+.tier-badge--pick {
+  color: var(--on-signal);
+  background: var(--signal);
+}
+
+.tier-badge--top {
+  color: var(--signal);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--signal-edge);
 }
 
 .plan__price {
@@ -1506,6 +1222,61 @@ strong {
   content: "\2013";
   color: var(--slate-dim);
   font-weight: 400;
+}
+
+/* ---- scope grid (grouped "not me" / exclusion cards) ----------------------- */
+
+.scope-grid {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .scope-grid {
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  }
+}
+
+/* Denser terms grid (ten short cards): a fixed 3-up reads calmer than
+   auto-fit letting a wide viewport stretch each card near full measure. */
+@media (min-width: 760px) {
+  .scope-grid--terms {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.scope-card {
+  padding: 1rem 1.1rem;
+  background: var(--plate);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.scope-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.scope-card__label {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--paper);
+}
+
+.scope-card__text {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--slate);
+  margin: 0;
 }
 
 .plan__foot {
@@ -1735,6 +1506,122 @@ table.matrix .is-pick {
   font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--slate);
+}
+
+/* ---- work grid (named projects) -------------------------------------------- */
+
+.work-grid {
+  display: grid;
+  gap: 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (min-width: 700px) {
+  .work-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1140px) {
+  .work-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--plate);
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.work-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.work-card__art {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: var(--plate-2);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 11px,
+    var(--line) 11px 12px
+  );
+  border-bottom: 1px solid var(--line);
+}
+
+/* Once a real screenshot replaces this block (see the HTML comment above each
+   one), drop .work-card__art entirely — an <img> needs none of this. */
+.work-card__mark {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+}
+
+.work-card__body {
+  padding: 1.1rem 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.work-card__tag {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.work-card__title {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+  margin: 0;
+}
+
+.work-card__desc {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--slate);
+  margin: 0;
+}
+
+.work-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.work-card__links a {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--signal);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.work-card__links a:hover {
+  border-bottom-color: var(--signal);
 }
 
 /* ---- faq ------------------------------------------------------------------- */

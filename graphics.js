@@ -1,9 +1,9 @@
 /**
  * graphics.js — drives the showcase layer in graphics.css.
  *
- * Runs after console.js and never touches the triage console's state. Five
- * independent pieces, each of which no-ops cleanly if its markup is absent, so
- * a page can opt into any subset by including only the elements it wants:
+ * Runs after console.js and never touches its state. Five independent
+ * pieces, each of which no-ops cleanly if its markup is absent, so a page
+ * can opt into any subset by including only the elements it wants:
  *
  *   1. the hero signal field (WebGL, via vendor/signal-field.js)
  *   2. pointer-tracked card sheens

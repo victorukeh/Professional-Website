@@ -503,31 +503,42 @@ const events = await db.event.findMany({
           </div>
           <div class="plate__body">
             <h2 class="h2 rv">What I am not the right person for.</h2>
-            <ul class="plan__list plan__list--neutral rv" role="list">
-              <li>
-                Visual design. I will make your app work and stay working. I will
-                not make it beautiful, and if that is the problem you have, you want
-                a designer.
+            <ul class="scope-grid rv" role="list">
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Visual design</span>
+                <p class="scope-card__text">
+                  I will make it work and stay working, not beautiful. If looks
+                  are the problem, you want a designer.
+                </p>
               </li>
-              <li>
-                Growth and marketing. I cannot get you users. A fast, reliable
-                product helps you keep them, which is a different job.
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Growth and marketing</span>
+                <p class="scope-card__text">
+                  I cannot get you users. A reliable product helps you keep the
+                  ones you have.
+                </p>
               </li>
-              <li>
-                Rewriting from scratch because the code is ugly. Ugly code that
-                works is an asset. I will only recommend a rewrite if I can show you
-                it is cheaper than the repair.
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Rewrites from scratch</span>
+                <p class="scope-card__text">
+                  Ugly code that works is an asset. I will only recommend a
+                  rewrite if it is cheaper than the repair.
+                </p>
               </li>
-              <li>
-                Full production builds for funded companies with a team expectation.
-                I do this work and have done it at scale, but it needs a different
-                conversation and a longer runway. Ask me and I will tell you honestly
-                whether I am the right fit.
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Full builds for funded teams</span>
+                <p class="scope-card__text">
+                  I have done this at scale, but it is a different conversation
+                  and a longer runway. Ask me and I will say honestly if I fit.
+                </p>
               </li>
-              <li>
-                Finishing the product for you in a weekend. If something is genuinely
-                half-built, it takes the time it takes, and I would rather quote that
-                than discover it together later.
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Weekend turnarounds</span>
+                <p class="scope-card__text">
+                  If something is genuinely half-built, it takes the time it
+                  takes. I would rather quote that than discover it together
+                  later.
+                </p>
               </li>
             </ul>
           </div>

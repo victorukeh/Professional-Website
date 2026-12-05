@@ -75,27 +75,20 @@
     </header>
 
     <main id="main">
-      <!-- ---- hero: the thesis is a console you can operate ---------------- -->
-      <section class="hero">
+      <!-- ---- hero ---------------------------------------------------------- -->
+      <section class="hero hero--plain">
         <div class="sigfield" aria-hidden="true">
           <canvas class="sigfield__canvas"></canvas>
         </div>
-        <div class="hero-in">
-          <div class="hero__copy">
+        <div class="hero-in hero-in--single">
+          <div class="hero__copy hero__copy--wide">
             <a class="status status--link" href="rates.html#founding">Taking 4 founding clients &mdash; see the offer</a>
             <h1 class="h1 hero__h1">
               You found traction. <span class="accent">Now it has to hold.</span>
             </h1>
             <p class="hero__lede">
               The code that got you your first hundred customers will not get you
-              your first thousand. Whether a generator wrote it or you did, the
-              parts that fail under real volume are the same three every time.
-            </p>
-            <p class="hero__sub">
-              Fullstack, forward deployed. I work inside your codebase rather than
-              beside it. I have built payment systems that cannot double-charge, job
-              pipelines that cannot lose your data, and APIs that survive being on
-              call for them. Those are the three.
+              your first thousand. Auth, payments, and data are where it breaks and where I start.
             </p>
             <div class="btn-row">
               <a class="btn btn--signal magnetic" data-booking href="contact.html">
@@ -113,18 +106,6 @@
               <li>Claude Code</li>
             </ul>
           </div>
-
-          <div class="console" id="triage">
-            <div class="console__bar">
-              <span class="console__title">Triage console</span>
-              <span class="status">live</span>
-            </div>
-            <div class="console__body">
-              <p class="console__q">What is actually happening? Pick everything that applies.</p>
-              <div class="chips"></div>
-              <div class="readout" aria-live="polite"></div>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -137,31 +118,15 @@
           </div>
           <div class="plate__body">
             <h2 class="h2 rv">It worked at ten users. Ten thousand is a different machine.</h2>
-            <div class="prose rv">
-              <p>
-                Getting to a working product has never been easier, and whether you
-                prompted your way there or wrote every line yourself, the result is
-                the same: software that is correct for the traffic it has seen so
-                far. That is not a criticism. It is how every product starts.
-              </p>
-              <p>
-                Then real people arrive. Two of them check out at the same second.
-                One of them has thirty thousand rows instead of five. A webhook
-                retries and the same customer gets charged twice. A page that
-                painted instantly in February takes eight seconds in June, and
-                nothing in the code changed. What changed is that you succeeded.
-              </p>
-              <p>
-                None of that is a bug anyone wrote. It is the part of software that
-                only shows up under load, over time, and with money attached, and it
-                arrives on exactly the week you can least afford it. That part is
-                what I have spent my career on.
-              </p>
-            </div>
+            <p class="lede rv">
+              Getting a product working has never been easier. What breaks it
+              isn&rsquo;t a bug anyone wrote. It&rsquo;s the part of software
+              that only shows up under load, with money attached, on the week you
+              can least afford it.
+            </p>
             <p class="note rv">
-              If a generator wrote your code, it gets there faster, because the
-              generator has no memory of why a file was the way it was. The failures
-              are the same ones. They just turn up sooner.
+              If a generator wrote your code, the failures are the same ones. They
+              just turn up sooner.
             </p>
           </div>
         </div>
@@ -177,10 +142,10 @@
           </div>
           <div class="plate__body">
             <h2 class="h2 rv">Every one of these apps has the same five boxes.</h2>
-            <p class="prose rv">
-              The generator gets the boxes right. What it does not get right is what
-              happens between them when a request arrives twice, a worker dies
-              halfway, or a query that was fine at five rows meets thirty thousand.
+            <p class="lede rv">
+              The generator gets the boxes right. It doesn&rsquo;t get what happens
+              between them when a request arrives twice, a worker dies mid-job, or
+              a query built for five rows meets thirty thousand.
             </p>
 
             <figure class="diagram">
@@ -235,7 +200,7 @@
                 </g>
                 <g class="dg-node dg-node--risk">
                   <rect x="752" y="110" width="128" height="58" rx="7" />
-                  <text x="816" y="134" text-anchor="middle">POSTGRES<tspan class="dg-sub" x="816" y="152">source of truth</tspan></text>
+                  <text x="816" y="134" text-anchor="middle">DATABASE<tspan class="dg-sub" x="816" y="152">source of truth</tspan></text>
                 </g>
 
                 <!-- failure callouts, staggered in depth so the labels clear -->
@@ -272,57 +237,42 @@
       <section class="plate">
         <div class="plate-in">
           <div class="plate__rail">
-            <span class="plate__idx">The math</span>
-            <span class="plate__rail-note">Your own numbers, not mine.</span>
+            <span class="plate__idx">The risk</span>
+            <span class="plate__rail-note">Not what the tools cost. What happens when it breaks.</span>
           </div>
           <div class="plate__body">
-            <h2 class="h2 rv">You already pay for the code. This is what it costs to keep it.</h2>
-            <p class="lede rv">
-              Tick what is on your card every month. The comparison is only
-              interesting with your real stack in it.
-            </p>
+            <h2 class="h2 rv">You built it with AI. Who fixes it when it breaks?</h2>
 
-            <div class="meter rv" id="meter">
-              <ul class="meter__tools" role="list"></ul>
-
-              <div class="meter__out">
-                <div>
-                  <p class="label">Your monthly AI stack</p>
-                  <p class="meter__total">
-                    <span class="meter__num">$0</span>
-                    <span class="meter__unit">/ month</span>
-                  </p>
-                </div>
-
-                <div class="bars">
-                  <div>
-                    <p class="bar__head">
-                      <span>Tools that write the code</span>
-                      <b data-bar-tools>$0</b>
-                    </p>
-                    <div class="bar__track">
-                      <div class="bar__fill bar__fill--tools" style="width: 0%"></div>
-                    </div>
-                  </div>
-                  <div>
-                    <p class="bar__head">
-                      <span>Engineer who keeps it running</span>
-                      <b>$499</b>
-                    </p>
-                    <div class="bar__track">
-                      <div class="bar__fill bar__fill--plan" style="width: 100%"></div>
-                    </div>
-                  </div>
-                </div>
-
-                <p class="meter__verdict" aria-live="polite"></p>
+            <div class="plan plan--pick plan--solo rv">
+              <p class="label">On-call plan</p>
+              <p class="plan__price">
+                <span class="plan__amount">$499</span>
+                <span class="plan__per">/ month</span>
+              </p>
+              <ul class="plan__list" role="list">
+                <li>An engineer who reads and understands your code</li>
+                <li>Up to 5 hours of fixes a month</li>
+                <li>48-hour response, 24 hours if the site is down</li>
+              </ul>
+              <p class="plan__for">
+                Cancel with 14 days&rsquo; notice. Hours are a budget, not a
+                stopwatch: a month that runs slightly over gets finished, not
+                invoiced; a month that runs over consistently means talking
+                about moving up a tier.
+              </p>
+              <p class="note">
+                Same discipline behind ~10M payment events a month, each
+                processed exactly once, and zero fraud cases on the products
+                I was responsible for. See the
+                <a href="work.html">track record</a>.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn--signal magnetic" data-booking href="contact.html">
+                  Book a 30-minute call
+                </a>
+                <a class="btn btn--ghost magnetic" href="rates.html">See the full plans</a>
               </div>
             </div>
-
-            <p class="note rv">
-              Tool prices are the published list prices at the time of writing and
-              change often. Check your own invoices for the real figure.
-            </p>
           </div>
         </div>
       </section>
@@ -337,43 +287,36 @@
           <div class="plate__body">
             <h2 class="h2 rv">Forward deployed means I work in your repo.</h2>
             <p class="lede rv">
-              Not a vendor you brief and wait on. I take a seat in your codebase and
-              your Slack, I ship on your branches, and I am close enough to the
-              product to see the next failure before it reaches you. Consultants
-              deliver documents. This is the other thing.
+              Not a vendor you brief and wait on. I work in your codebase and
+              your Slack. You can stop after any step.
             </p>
             <ol class="steps rv" role="list">
               <li>
                 <h3 class="h4">The call</h3>
                 <p>
-                  Thirty minutes, free. You show me what is slowing you down or
-                  worrying you. I tell you whether it is a one-hour fix or a real
-                  problem, and say so plainly if you do not need me.
+                  Free, thirty minutes. I tell you straight whether this is a
+                  one-hour fix or a real problem.
                 </p>
               </li>
               <li>
                 <h3 class="h4">Code Health Check</h3>
                 <p>
-                  $249, back within 48 hours. A written, prioritised list of what is
-                  broken, what is about to break under growth, and what it costs
-                  you. One repo, the eight-point check. Yours to keep even if you
-                  hand it to someone else.
+                  $249, 48 hours. A written, prioritised list of what&rsquo;s broken
+                  and what it costs you to keep.
                 </p>
               </li>
               <li>
                 <h3 class="h4">I come inside</h3>
                 <p>
-                  Repo access, a fixed scope from the top of that list, and work
-                  that lands as reviewable pull requests you can read. You approve
-                  the scope and the price before anything starts.
+                  Repo access, a fixed scope, pull requests you can read. You
+                  approve price and scope before anything starts.
                 </p>
               </li>
               <li>
                 <h3 class="h4">I stay</h3>
                 <p>
-                  A monthly plan with a real response time. You keep shipping, with
-                  AI or without it, and the person who answers when something breaks
-                  already knows why the code is the way it is.
+                  A monthly plan with a real response time, from someone who
+                  already knows your code.
                 </p>
               </li>
             </ol>
@@ -430,8 +373,8 @@
           <div class="plate__body">
             <h2 class="h2 rv">Why reliability is the thing I bring.</h2>
             <p class="lede rv">
-              Your app is small. The failures it has are the same failures a payments
-              platform has, which is where I learned to find them.
+              Your app has the same failures a payments platform has. That&rsquo;s
+              where I learned to find them.
             </p>
             <dl class="metrics rv">
               <div class="metric">
@@ -485,63 +428,40 @@
               <details>
                 <summary>Will you judge me for the code?</summary>
                 <p class="faq__a">
-                  No. You used the best tool available to get a product in front of
-                  people, and it worked. That was the right call. Generated code has
-                  predictable weak points and I am here for those, not to tell you
-                  how you should have done it.
+                  No. You used the best tool available and it worked. That
+                  was the right call. I&rsquo;m here for the predictable weak
+                  points, not to relitigate the stack.
                 </p>
               </details>
               <details>
                 <summary>Do I have to stop using Cursor or Lovable?</summary>
                 <p class="faq__a">
-                  Not at all, and I would rather you did not. You moving fast is the
-                  point. My job is the part underneath: the auth, the money, the
-                  data, the things that quietly cost you customers. Keep shipping
-                  features; I keep the floor from giving way.
+                  No. Keep shipping features. I take the part underneath:
+                  auth, money, data, the things that quietly cost you customers.
                 </p>
               </details>
               <details>
                 <summary>Will you tell me to rewrite everything?</summary>
                 <p class="faq__a">
-                  Almost never. A rewrite is the most expensive advice in software
-                  and it is usually a confession that someone does not want to read
-                  your code. If a rewrite genuinely is cheaper than the repair, I
-                  will show you the arithmetic rather than assert it.
+                  Almost never. A rewrite is the most expensive advice in software.
+                  If it genuinely is cheaper than the repair, I&rsquo;ll show you the
+                  arithmetic rather than assert it.
                 </p>
               </details>
               <details>
                 <summary>What if the Health Check says I am fine?</summary>
                 <p class="faq__a">
-                  Then you have a written second opinion for $249 and you should go
-                  back to building. I would rather tell you that than invent work.
-                  If I find nothing material, I will say so in the first paragraph.
-                </p>
-              </details>
-              <details>
-                <summary>Where are you, and when can you talk?</summary>
-                <p class="faq__a">
-                  I work with US and UK clients and keep my mornings clear for
-                  overlap with both. For anything urgent, the monthly plans carry a
-                  stated response time rather than a promise to try.
-                </p>
-              </details>
-              <details>
-                <summary>Can you just build it properly from the start?</summary>
-                <p class="faq__a">
-                  Yes, and it is the cheaper order to do it in. I am the engineer
-                  people hire after the generated version starts costing them
-                  customers, which means I know exactly which decisions are
-                  expensive to undo later. I take one new build at a time, and the
-                  <a href="rates.html#new-build">price is published</a> like
-                  everything else here.
+                  Then you have a written second opinion for $249, and you should go
+                  back to building. I&rsquo;d rather tell you that than invent work.
                 </p>
               </details>
               <details>
                 <summary>Do you build new things, or only fix?</summary>
                 <p class="faq__a">
-                  Both. Rescue is what most people arrive for, and once something is
-                  stable the next question is usually how to finish the half of the
-                  product the AI could not. That work is the same work, with the
+                  Both. Rescue is what most people arrive for. Once something is
+                  stable, the next question is usually what to build next
+                  including from scratch, at a
+                  <a href="rates.html#new-build">published price</a>, with the
                   advantage that nothing has to be unpicked first.
                 </p>
               </details>

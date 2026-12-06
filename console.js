@@ -16,7 +16,7 @@
      Leave it as "" and every booking button falls back to email.
      --------------------------------------------------------------------------- */
   var BOOKING_URL = "https://calendly.com/victorukeh1/30min";
-  var EMAIL = "victorukeh1@gmail.com";
+  var EMAIL = "victor@victorukeh.com";
 
   var THEME_KEY = "ukeh-portfolio-theme";
   var root = document.documentElement;
@@ -193,6 +193,82 @@
         return;
       }
       window.location.href = mailto("Project brief", body);
+    });
+  }
+
+  /* ---- work list hover preview ---------------------------------------------- */
+
+  var workWrap = $(".work-list-wrap");
+  if (workWrap && window.matchMedia("(hover: hover)").matches) {
+    var preview = document.createElement("div");
+    preview.className = "work-preview";
+    preview.setAttribute("aria-hidden", "true");
+    var layerA = document.createElement("img");
+    var layerB = document.createElement("img");
+    layerA.className = "work-preview__img";
+    layerB.className = "work-preview__img";
+    layerA.alt = "";
+    layerB.alt = "";
+    preview.appendChild(layerA);
+    preview.appendChild(layerB);
+    workWrap.appendChild(preview);
+
+    var activeRow = null;
+    var cycleTimer = null;
+    var layers = [layerA, layerB];
+    var shown = 0; // index into layers of the currently visible one
+
+    function showImage(src) {
+      var next = layers[1 - shown];
+      var current = layers[shown];
+      next.src = src;
+      next.classList.add("is-active");
+      current.classList.remove("is-active");
+      shown = 1 - shown;
+    }
+
+    function startCycle(row, images) {
+      var i = 0;
+      showImage(images[0]);
+      if (images.length < 2) return;
+      cycleTimer = window.setInterval(function () {
+        i = (i + 1) % images.length;
+        showImage(images[i]);
+      }, 1800);
+    }
+
+    function stopCycle() {
+      if (cycleTimer) {
+        window.clearInterval(cycleTimer);
+        cycleTimer = null;
+      }
+    }
+
+    $$(".work-row", workWrap).forEach(function (row) {
+      var raw = row.getAttribute("data-images");
+      if (!raw) return;
+      var images = raw.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+      if (!images.length) return;
+      var contain = row.getAttribute("data-fit") === "contain";
+
+      row.addEventListener("mouseenter", function () {
+        preview.classList.toggle("is-contain", contain);
+        preview.classList.add("is-visible");
+        activeRow = row;
+        startCycle(row, images);
+      });
+      row.addEventListener("mouseleave", function () {
+        preview.classList.remove("is-visible");
+        activeRow = null;
+        stopCycle();
+      });
+    });
+
+    workWrap.addEventListener("mousemove", function (e) {
+      if (!activeRow) return;
+      var rect = workWrap.getBoundingClientRect();
+      preview.style.left = (e.clientX - rect.left) + "px";
+      preview.style.top = (e.clientY - rect.top) + "px";
     });
   }
 })();

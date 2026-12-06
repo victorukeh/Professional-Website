@@ -1508,111 +1508,123 @@ table.matrix .is-pick {
   color: var(--slate);
 }
 
-/* ---- work grid (named projects) -------------------------------------------- */
+/* ---- work list (named projects) --------------------------------------------- */
 
-.work-grid {
-  display: grid;
-  gap: 1.25rem;
+.work-list-wrap {
+  position: relative;
+}
+
+.work-list {
   list-style: none;
   padding: 0;
   margin: 0;
+  border-top: 1px solid var(--line);
 }
 
-@media (min-width: 700px) {
-  .work-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1140px) {
-  .work-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.work-card {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--plate);
-  overflow: hidden;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.work-card:hover {
-  border-color: var(--line-strong);
-  transform: translateY(-2px);
-}
-
-.work-card__art {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  background: var(--plate-2);
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent 0 11px,
-    var(--line) 11px 12px
-  );
+.work-row {
   border-bottom: 1px solid var(--line);
+  padding: 1.75rem 0;
+  cursor: default;
 }
 
-/* Once a real screenshot replaces this block (see the HTML comment above each
-   one), drop .work-card__art entirely — an <img> needs none of this. */
-.work-card__mark {
-  font-family: var(--font-display);
-  font-size: 1.375rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: var(--paper);
-}
-
-.work-card__body {
-  padding: 1.1rem 1.1rem 1.25rem;
+.work-row__top {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  flex: 1;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
 }
 
-.work-card__tag {
+.work-row__idx {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: var(--slate-dim);
+  flex: 0 0 auto;
+  width: 6.5rem;
+}
+
+.work-row__title {
+  font-family: var(--font-body);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-size: clamp(1.75rem, 4.2vw, 2.75rem);
+  color: var(--paper);
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  transition: color 0.2s ease;
+}
+
+.work-row__dot {
   color: var(--signal);
 }
 
-.work-card__title {
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--paper);
-  margin: 0;
+.work-row__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex: 0 0 auto;
+  margin-left: auto;
 }
 
-.work-card__desc {
+.work-row__tag {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate-dim);
+  white-space: nowrap;
+}
+
+.work-row__arrow {
+  font-family: var(--font-mono);
+  color: var(--slate-dim);
+  display: inline-block;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.work-row:hover .work-row__title,
+.work-row:focus-within .work-row__title {
+  color: var(--signal);
+}
+
+.work-row:hover .work-row__arrow,
+.work-row:focus-within .work-row__arrow {
+  color: var(--signal);
+  transform: translate(2px, -2px);
+}
+
+.work-row__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+  padding-left: 0;
+}
+
+@media (min-width: 640px) {
+  .work-row__bottom {
+    padding-left: calc(6.5rem + 1.25rem);
+  }
+}
+
+.work-row__desc {
   font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--slate);
   margin: 0;
+  max-width: 56ch;
 }
 
-.work-card__links {
+.work-row__links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
-  margin-top: auto;
-  padding-top: 0.5rem;
 }
 
-.work-card__links a {
+.work-row__links a {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--signal);
@@ -1620,8 +1632,62 @@ table.matrix .is-pick {
   border-bottom: 1px solid transparent;
 }
 
-.work-card__links a:hover {
+.work-row__links a:hover {
   border-bottom-color: var(--signal);
+}
+
+.work-preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 240px;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--r-md, 10px);
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.92);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 5;
+  background: var(--plate-2);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.work-preview.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.work-preview__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.work-preview__img.is-active {
+  opacity: 1;
+}
+
+.work-preview.is-contain .work-preview__img {
+  object-fit: contain;
+}
+
+@media (max-width: 639px), (hover: none) {
+  .work-preview {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-preview {
+    transition: none;
+  }
 }
 
 /* ---- faq ------------------------------------------------------------------- */

@@ -1264,6 +1264,11 @@ strong {
   transform: translateY(-2px);
 }
 
+a.scope-card {
+  text-decoration: none;
+  color: inherit;
+}
+
 .scope-card__label {
   font-family: var(--font-display);
   font-size: 0.9375rem;

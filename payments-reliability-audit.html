@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Fixed-price audit of your webhooks, retries and reconciliation. Written report in 72 hours from a fintech backend engineer. Book a free call."
+    />
+    <title>Payments Reliability Audit for Stripe and Paystack Apps</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://victorukeh.com/payments-reliability-audit.html" />
+    <meta property="og:title" content="Find what breaks in your payments before customers do" />
+    <meta
+      property="og:description"
+      content="A fixed-price audit of webhook idempotency, retries, reconciliation and money handling, written up in 72 hours."
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Find what breaks in your payments before customers do" />
+    <meta
+      name="twitter:description"
+      content="A fixed-price audit of webhook idempotency, retries, reconciliation and money handling, written up in 72 hours."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0e13'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='17' font-weight='700' fill='%23f0a020' font-family='monospace'%3EU%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=JetBrains+Mono:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <script src="theme-boot.js"></script>
+    <link rel="stylesheet" href="console.css" />
+    <link rel="stylesheet" href="graphics.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "serviceType": "Payments Reliability Audit",
+        "provider": {
+          "@type": "Person",
+          "name": "Victor Ukeh",
+          "url": "https://victorukeh.com"
+        },
+        "areaServed": ["US", "GB"],
+        "description": "Fixed-price audit of webhook idempotency, retries, reconciliation and money handling for Stripe, Paystack and similar payment integrations.",
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "USD",
+          "price": "249"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
+
+    <header class="site-head">
+      <div class="head-in">
+        <a href="index.html" class="brand">
+          Victor Ukeh <span class="brand__role">forward deployed engineer</span>
+        </a>
+        <nav class="nav" id="primary-nav" data-open="false" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="services.html">What breaks</a>
+          <a href="rates.html">Pricing</a>
+          <a href="work.html">Track record</a>
+          <a href="contact.html" class="nav__cta">Book a call</a>
+        </nav>
+        <div class="head-tools">
+          <button type="button" class="icon-btn theme-btn" aria-label="Toggle colour theme" title="Toggle theme">
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19" />
+            </svg>
+            <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="icon-btn nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="Open menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="plate plate--open">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Payments audit</span>
+            <span class="plate__rail-note">Stripe, Paystack, Flutterwave, Adyen or similar.</span>
+          </div>
+          <div class="plate__body">
+            <h1 class="h1 rv">Find what breaks in your payments before customers do.</h1>
+            <p class="lede rv">
+              Most payment bugs do not show up on the success path. They show up
+              when a webhook arrives twice, arrives late, or never arrives, and
+              your system charges, fulfils or records the payment wrongly.
+            </p>
+            <p class="note rv">
+              I audit the full payment lifecycle in your codebase and give you a
+              written, prioritised list of what is wrong and what it costs to
+              leave it.
+            </p>
+            <div class="btn-row rv">
+              <a class="btn btn--signal magnetic" data-booking href="contact.html">Book a free call</a>
+              <a class="btn btn--ghost magnetic" href="rates.html">See pricing</a>
+            </div>
+            <p data-booking-fallback hidden>Opens an email; I reply with times.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- what I check -------------------------------------------------- -->
+      <section class="plate plate--lit">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">What I check</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">The full payment lifecycle, not just the happy path.</h2>
+            <ul class="scope-grid rv" role="list">
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Idempotency</span>
+                <p class="scope-card__text">
+                  Keys on payment creation and on webhook handling, so a retry
+                  cannot charge or fulfil twice.
+                </p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Webhook behaviour</span>
+                <p class="scope-card__text">
+                  Duplicate, late and missing events, and what your endpoint does
+                  on each retry.
+                </p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Fulfilment timing</span>
+                <p class="scope-card__text">
+                  Whether access is granted on a verified event, or on the
+                  customer simply returning to a success page.
+                </p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Reconciliation</span>
+                <p class="scope-card__text">
+                  Whether your ledger and the processor's records agree, and how
+                  a gap would surface.
+                </p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Money handling</span>
+                <p class="scope-card__text">
+                  Integers, not floats, for amounts; rounding and currency
+                  conversion done the same way every time.
+                </p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Failure states</span>
+                <p class="scope-card__text">
+                  Failed, disputed and refunded payments, and whether your system
+                  tracks them or just forgets.
+                </p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Signatures and access</span>
+                <p class="scope-card__text">
+                  Signature verification on every webhook endpoint, and who else
+                  can reach it.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- what you get -------------------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">What you get</span>
+            <span class="plate__rail-note">Fixed price, fixed turnaround.</span>
+          </div>
+          <div class="plate__body">
+            <ol class="ladder rv" role="list">
+              <li class="rung rung--lead">
+                <div class="rung__name">
+                  <h3 class="h4">Code Health Check</h3>
+                  <span class="rung__when">Start here</span>
+                </div>
+                <p class="rung__desc">
+                  A written report, ranked by severity, with the fix for each
+                  item in your payment flow, plus a 30-minute walkthrough call.
+                  <b>Credited in full toward a Rescue Sprint if you start one
+                  within 60 days.</b>
+                </p>
+                <p class="rung__price">
+                  <span class="rung__amount">$249</span>
+                  <span class="rung__unit">back in 48&ndash;72 hours</span>
+                </p>
+              </li>
+              <li class="rung">
+                <div class="rung__name">
+                  <h3 class="h4">Rescue Sprint</h3>
+                  <span class="rung__when">When the audit finds real risk</span>
+                </div>
+                <p class="rung__desc">
+                  Fixed scope, fixed price, taken straight from the report.
+                  <b>You approve the list and the number before I start.</b>
+                </p>
+                <p class="rung__price">
+                  <span class="rung__amount">from $2,500</span>
+                  <span class="rung__unit">1&ndash;2 weeks</span>
+                </p>
+              </li>
+            </ol>
+            <div class="btn-row rv">
+              <a class="btn btn--ghost magnetic" href="rates.html">Full pricing and response times</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- who this is for / why me -------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Who this is for</span>
+          </div>
+          <div class="plate__body">
+            <div class="prose rv">
+              <p>
+                Founders and engineering leads with a live payment flow that is
+                mostly working, or about to take more volume than it was built
+                for.
+              </p>
+              <p>
+                I built the savings and payments backend inside Moniepoint on
+                top of an event-driven system that processes roughly 10 million
+                payment events a month, each exactly once. The same discipline
+                including idempotency keys, verified events, reconciliation as a
+                first-order requirement, not an afterthought. It is what I
+                apply to your webhook handler.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Related</span>
+          </div>
+          <div class="plate__body">
+            <div class="prose rv">
+              <p>
+                Raising or fundraising and want the same discipline checked
+                across the whole codebase, not just payments? See the
+                <a href="startup-code-audit.html">startup code audit</a>.
+                Built your app with Lovable, Cursor, Replit or Bolt? See the
+                <a href="ai-built-app-audit.html">AI-built app audit</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Next</span>
+          </div>
+          <div class="plate__body">
+            <div class="cta-plate rv">
+              <h2 class="h2">Taking more payment volume than you were built for?</h2>
+              <p class="lede">
+                Book thirty minutes. If the audit is not what you need, I will
+                say so on the call.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn--signal magnetic" data-booking href="contact.html">Book a free call</a>
+                <a class="btn btn--ghost magnetic" href="rates.html">See pricing first</a>
+              </div>
+              <p data-booking-fallback hidden>Opens an email; I reply with times.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="foot-in">
+        <p>&copy; <span data-year>2026</span> Victor Ukeh &middot; forward deployed fullstack engineer</p>
+        <ul class="foot-links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="work.html">Track record</a></li>
+          <li><a href="rates.html">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://github.com/victorukeh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="console.js" defer></script>
+    <script src="graphics.js" defer></script>
+  </body>
+</html>
